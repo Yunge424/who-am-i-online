@@ -3,547 +3,2255 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+
 <title>Who Am I Online? | Digital Identity Lab</title>
+
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#101426;color:white;font-family:Arial,sans-serif;text-align:center}
-main{max-width:1060px;margin:auto;padding:60px 24px}
-h1{font-size:clamp(38px,7vw,68px);color:#b5a4ff}
-h2{font-size:25px;margin:30px 0 15px}
-h3{font-size:19px}
-p{color:#c6c9dd;line-height:1.7}
-button{padding:15px 26px;margin:8px;background:#806bff;color:white;border:0;border-radius:30px;cursor:pointer;font-size:16px}
-button:hover{background:#a493ff}
-button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid white;outline-offset:3px}
-a{color:#c6b9ff}
-.eyebrow{color:#a493ff;text-transform:uppercase;letter-spacing:2px;font-size:12px;font-weight:bold}
-.options{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:28px}
-.options button{margin:0}
-.progress-container,.score-bar{background:#30364d;border-radius:10px;overflow:hidden}
-.progress-container{height:9px;margin:25px 0}
-.progress-fill{height:100%;background:#a493ff}
-.scores{max-width:760px;margin:25px auto}
-.score-card{text-align:left;margin:22px 0}
-.score-label{display:flex;justify-content:space-between;margin-bottom:10px}
-.score-bar{height:13px}
-.score-fill{height:100%;background:linear-gradient(90deg,#806bff,#b5a4ff)}
-.portrait-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin:26px 0}
-.portrait-card{padding:20px;border:1px solid #414766;border-radius:18px;background:#171c30;min-width:0}
-canvas{display:block;width:100%;height:auto;margin:16px auto;border:1px solid #414766;border-radius:14px}
-.panel{max-width:760px;margin:35px auto;padding:24px;border:1px solid #414766;border-radius:18px;background:#1d2339;text-align:left}
-.control-row{margin:22px 0}
-.control-row label{display:flex;justify-content:space-between;margin-bottom:10px}
-.control-row input{width:100%;accent-color:#a493ff}
-.secondary{background:#383f60}
-.rule,.theory-card{padding:14px 0;border-bottom:1px solid #414766}
-.rule strong,.theory-card h3{color:#d3caff}
-.rule p{margin:5px 0;font-size:14px}
-.delta{color:#b5a4ff;font-weight:bold}
-details{margin:14px 0;padding:14px;border:1px solid #414766;border-radius:10px}
-summary{cursor:pointer;font-weight:bold}
-.references{padding-left:22px;color:#c6c9dd;line-height:1.8;overflow-wrap:anywhere}
-.references li{margin-bottom:12px}
-.small{font-size:13px}
-.error{color:#ffb3bd}
-@media(max-width:680px){
-main{padding:34px 18px}
-.options{flex-direction:column}
-.options button{width:100%}
-.portrait-grid{grid-template-columns:1fr}
-.panel,.portrait-card{padding:16px}
+* {
+    box-sizing: border-box;
 }
-@media(prefers-reduced-motion:reduce){
-*{transition:none!important}
+
+body {
+    margin: 0;
+    background: #101426;
+    color: white;
+    font-family: Arial, sans-serif;
+    text-align: center;
+}
+
+main {
+    max-width: 1060px;
+    margin: auto;
+    padding: 60px 24px;
+}
+
+h1 {
+    font-size: clamp(38px, 7vw, 68px);
+    color: #b5a4ff;
+}
+
+h2 {
+    font-size: 25px;
+    margin: 30px 0 15px;
+}
+
+h3 {
+    font-size: 19px;
+}
+
+p {
+    color: #c6c9dd;
+    line-height: 1.7;
+}
+
+button {
+    padding: 15px 26px;
+    margin: 8px;
+    background: #806bff;
+    color: white;
+    border: 0;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+button:hover {
+    background: #a493ff;
+}
+
+button:focus-visible,
+input:focus-visible,
+summary:focus-visible {
+    outline: 3px solid white;
+    outline-offset: 3px;
+}
+
+a {
+    color: #c6b9ff;
+}
+
+.eyebrow {
+    color: #a493ff;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.options {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 28px;
+}
+
+.options button {
+    margin: 0;
+}
+
+.progress-container,
+.score-bar {
+    background: #30364d;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progress-container {
+    height: 9px;
+    margin: 25px 0;
+}
+
+.progress-fill {
+    height: 100%;
+    background: #a493ff;
+}
+
+.scores {
+    max-width: 760px;
+    margin: 25px auto;
+}
+
+.score-card {
+    text-align: left;
+    margin: 22px 0;
+}
+
+.score-label {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+.score-bar {
+    height: 13px;
+}
+
+.score-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #806bff, #b5a4ff);
+    transition: width 0.25s ease;
+}
+
+.original-fill {
+    background: #77819d;
+}
+
+.modified-fill {
+    background: linear-gradient(90deg, #806bff, #d2b5ff);
+}
+
+.portrait-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+    margin: 26px 0;
+}
+
+.portrait-card {
+    padding: 20px;
+    border: 1px solid #414766;
+    border-radius: 18px;
+    background: #171c30;
+    min-width: 0;
+}
+
+canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 16px auto;
+    border: 1px solid #414766;
+    border-radius: 14px;
+}
+
+.panel {
+    max-width: 760px;
+    margin: 35px auto;
+    padding: 24px;
+    border: 1px solid #414766;
+    border-radius: 18px;
+    background: #1d2339;
+    text-align: left;
+}
+
+.control-row {
+    margin: 22px 0;
+}
+
+.control-row label {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+
+.control-row input {
+    width: 100%;
+    accent-color: #a493ff;
+}
+
+.secondary {
+    background: #383f60;
+}
+
+.rule,
+.theory-card {
+    padding: 14px 0;
+    border-bottom: 1px solid #414766;
+}
+
+.rule strong,
+.theory-card h3 {
+    color: #d3caff;
+}
+
+.rule p {
+    margin: 5px 0;
+    font-size: 14px;
+}
+
+.delta {
+    color: #b5a4ff;
+    font-weight: bold;
+}
+
+details {
+    margin: 14px 0;
+    padding: 14px;
+    border: 1px solid #414766;
+    border-radius: 10px;
+}
+
+summary {
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.references {
+    padding-left: 22px;
+    color: #c6c9dd;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.references li {
+    margin-bottom: 12px;
+}
+
+.small {
+    font-size: 13px;
+}
+
+.error {
+    color: #ffb3bd;
+}
+
+/* NEW: Algorithm experiment */
+
+.mode-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin: 22px 0;
+}
+
+.mode-button {
+    margin: 0;
+    padding: 18px 10px;
+    border-radius: 12px;
+    border: 1px solid #414766;
+    background: #30364d;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.mode-button.active {
+    background: #806bff;
+    border-color: #d3caff;
+    box-shadow: 0 0 0 2px #b5a4ff;
+}
+
+.notice {
+    background: #262c46;
+    border-left: 3px solid #a493ff;
+    border-radius: 4px;
+    padding: 16px;
+    margin: 20px 0;
+}
+
+.notice p {
+    margin: 5px 0;
+}
+
+.weight-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    font-size: 14px;
+}
+
+.weight-table th,
+.weight-table td {
+    padding: 12px 8px;
+    border-bottom: 1px solid #414766;
+    text-align: left;
+}
+
+.weight-table th {
+    color: #d3caff;
+}
+
+.comparison-row {
+    padding: 15px 0;
+    border-bottom: 1px solid #414766;
+}
+
+.comparison-row .score-bar {
+    margin: 8px 0 14px;
+}
+
+.legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    font-size: 13px;
+    color: #c6c9dd;
+    margin: 15px 0;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.legend-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+}
+
+.status {
+    color: #d3caff;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+@media (max-width: 680px) {
+    main {
+        padding: 34px 18px;
+    }
+
+    .options {
+        flex-direction: column;
+    }
+
+    .options button {
+        width: 100%;
+    }
+
+    .portrait-grid,
+    .mode-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .panel,
+    .portrait-card {
+        padding: 16px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+    }
 }
 </style>
 </head>
+
 <body>
 
 <main id="app">
-<p class="eyebrow">Interactive Digital Identity Lab</p>
-<h1>WHO AM I ONLINE?</h1>
-<h2>You are more than your data.</h2>
-<p>An interactive exploration of digital identity, datafication and algorithmic representation.</p>
-<button id="startButton">Start Your Digital Identity Experiment</button>
-<p>Discover how a simple algorithm can transform your online behaviours into a digital identity.</p>
+
+    <p class="eyebrow">
+        Interactive Digital Identity Lab
+    </p>
+
+    <h1>WHO AM I ONLINE?</h1>
+
+    <h2>You are more than your data.</h2>
+
+    <p>
+        An interactive exploration of digital identity,
+        datafication and algorithmic representation.
+    </p>
+
+    <p>
+        Answer five questions, generate your digital portrait
+        and discover how different algorithmic priorities
+        can construct different versions of the same person.
+    </p>
+
+    <button id="startButton" type="button">
+        Start Your Digital Identity Experiment
+    </button>
+
+    <p class="small">
+        A critical creative coding experiment,
+        not a scientific personality test.
+    </p>
+
+    <p class="small">
+        Your questionnaire responses are processed
+        locally in your browser.
+    </p>
+
 </main>
 
 <script src="portrait.js"></script>
+
 <script>
+
 'use strict';
 
-// 1. QUESTIONNAIRE AND ARTISTIC SCORING RULES
+// ==========================================
+// 1. QUESTIONNAIRE AND ARTISTIC SCORING
+// ==========================================
 
 const questions = [
-{
-question:"How do you usually use social media?",
-options:[
-{text:"Sharing my life",effect:{visibility:25,interaction:5}},
-{text:"Browsing content",effect:{visibility:-10,interaction:-5}},
-{text:"Communicating with friends",effect:{visibility:5,interaction:25}},
-{text:"Finding information",effect:{visibility:-5,interaction:5}}
-]
-},
-{
-question:"How do you prefer to express yourself online?",
-options:[
-{text:"Photos and videos",effect:{expression:25,visibility:10}},
-{text:"Written posts",effect:{expression:20}},
-{text:"Emojis and reactions",effect:{expression:10,interaction:10}},
-{text:"I rarely post",effect:{expression:-20,visibility:-10}}
-]
-},
-{
-question:"How important is online privacy to you?",
-options:[
-{text:"Extremely important",effect:{privacy:30}},
-{text:"Very important",effect:{privacy:20}},
-{text:"Somewhat important",effect:{privacy:5}},
-{text:"Not very important",effect:{privacy:-25}}
-]
-},
-{
-question:"What do you usually share online?",
-options:[
-{text:"My everyday life",effect:{visibility:20,privacy:-15}},
-{text:"Carefully selected moments",effect:{visibility:10,privacy:10}},
-{text:"My interests and hobbies",effect:{visibility:10,expression:10}},
-{text:"Very little personal information",effect:{visibility:-20,privacy:20}}
-]
-},
-{
-question:"How should online platforms understand you?",
-options:[
-{text:"Through my interests",effect:{interaction:10}},
-{text:"Through my online interactions",effect:{interaction:20}},
-{text:"I want to decide myself",effect:{privacy:10}},
-{text:"I prefer not to be categorised",effect:{privacy:20}}
-]
-}
+    {
+        question: "How do you usually use social media?",
+        options: [
+            {
+                text: "Sharing my life",
+                effect: {visibility:25, interaction:5}
+            },
+            {
+                text: "Browsing content",
+                effect: {visibility:-10, interaction:-5}
+            },
+            {
+                text: "Communicating with friends",
+                effect: {visibility:5, interaction:25}
+            },
+            {
+                text: "Finding information",
+                effect: {visibility:-5, interaction:5}
+            }
+        ]
+    },
+    {
+        question: "How do you prefer to express yourself online?",
+        options: [
+            {
+                text: "Photos and videos",
+                effect: {expression:25, visibility:10}
+            },
+            {
+                text: "Written posts",
+                effect: {expression:20}
+            },
+            {
+                text: "Emojis and reactions",
+                effect: {expression:10, interaction:10}
+            },
+            {
+                text: "I rarely post",
+                effect: {expression:-20, visibility:-10}
+            }
+        ]
+    },
+    {
+        question: "How important is online privacy to you?",
+        options: [
+            {
+                text: "Extremely important",
+                effect: {privacy:30}
+            },
+            {
+                text: "Very important",
+                effect: {privacy:20}
+            },
+            {
+                text: "Somewhat important",
+                effect: {privacy:5}
+            },
+            {
+                text: "Not very important",
+                effect: {privacy:-25}
+            }
+        ]
+    },
+    {
+        question: "What do you usually share online?",
+        options: [
+            {
+                text: "My everyday life",
+                effect: {visibility:20, privacy:-15}
+            },
+            {
+                text: "Carefully selected moments",
+                effect: {visibility:10, privacy:10}
+            },
+            {
+                text: "My interests and hobbies",
+                effect: {visibility:10, expression:10}
+            },
+            {
+                text: "Very little personal information",
+                effect: {visibility:-20, privacy:20}
+            }
+        ]
+    },
+    {
+        question: "How should online platforms understand you?",
+        options: [
+            {
+                text: "Through my interests",
+                effect: {interaction:10}
+            },
+            {
+                text: "Through my online interactions",
+                effect: {interaction:20}
+            },
+            {
+                text: "I want to decide myself",
+                effect: {privacy:10}
+            },
+            {
+                text: "I prefer not to be categorised",
+                effect: {privacy:20}
+            }
+        ]
+    }
 ];
 
-const labels={
-visibility:"Visibility",
-expression:"Expression",
-privacy:"Privacy",
-interaction:"Interaction"
+const labels = {
+    visibility: "Visibility",
+    expression: "Expression",
+    privacy: "Privacy",
+    interaction: "Interaction"
 };
 
-const hints={
-visibility:"Particle brightness and opacity.",
-expression:"Number and density of particles.",
-privacy:"Visual masking and concealment.",
-interaction:"Particle movement speed."
+const hints = {
+    visibility: "Controls particle brightness and opacity.",
+    expression: "Controls the number and density of particles.",
+    privacy: "Controls visual masking and concealment.",
+    interaction: "Controls particle movement speed."
 };
 
-const app=document.getElementById("app");
-let currentQuestion=0;
-let answers=[];
-let portraits=[];
+const dimensions = Object.keys(labels);
 
-document.getElementById("startButton").addEventListener("click",startQuiz);
 
-function make(tag,text,className){
-const el=document.createElement(tag);
-if(text!==undefined)el.textContent=text;
-if(className)el.className=className;
-return el;
-}
+// ==========================================
+// 2. NEW: EXPERIMENTAL ALGORITHM MODES
+// ==========================================
 
-function clearPortraits(){
-portraits.forEach(p=>p.stop());
-portraits=[];
-}
+const algorithmModes = {
 
-function startQuiz(){
-clearPortraits();
-currentQuestion=0;
-answers=[];
-showQuestion();
-}
+    balanced: {
+        name: "Balanced Algorithm",
+        short: "Balanced",
+        description:
+            "Uses the original scoring rules without changing their weights.",
+        weights: {
+            visibility: 1,
+            expression: 1,
+            privacy: 1,
+            interaction: 1
+        }
+    },
 
-// 2. SHOW FIVE QUESTIONS
+    engagement: {
+        name: "Engagement-focused Algorithm",
+        short: "Engagement",
+        description:
+            "Amplifies the effects of answers associated with visibility, expression and interaction, while reducing the influence of privacy-related answers.",
+        weights: {
+            visibility: 1.5,
+            expression: 1.4,
+            privacy: 0.6,
+            interaction: 1.8
+        }
+    },
 
-function showQuestion(){
-app.replaceChildren();
-const q=questions[currentQuestion];
+    privacy: {
+        name: "Privacy-focused Algorithm",
+        short: "Privacy",
+        description:
+            "Amplifies the effects of privacy-related answers while reducing the influence of public visibility and engagement.",
+        weights: {
+            visibility: 0.6,
+            expression: 0.8,
+            privacy: 1.8,
+            interaction: 0.7
+        }
+    }
 
-const progress=make("div",undefined,"progress-container");
-const fill=make("div",undefined,"progress-fill");
-fill.style.width=(currentQuestion/questions.length*100)+"%";
-progress.append(fill);
-
-const options=make("div",undefined,"options");
-
-q.options.forEach((choice,index)=>{
-const button=make("button",choice.text);
-button.type="button";
-
-button.addEventListener("click",()=>{
-answers.push({
-question:q.question,
-selectedOption:choice.text,
-selectedIndex:index,
-effect:{...choice.effect}
-});
-
-currentQuestion++;
-
-if(currentQuestion<questions.length){
-showQuestion();
-}else{
-showResults();
-}
-});
-
-options.append(button);
-});
-
-app.append(
-make("p","Digital Identity Experiment","eyebrow"),
-make("h1","Digital Identity Questionnaire"),
-make("h2",`Question ${currentQuestion+1} of ${questions.length}`),
-progress,
-make("p",q.question),
-options
-);
-}
-
-// 3. TRANSPARENT IDENTITY MAPPING
-
-function calculateIdentity(responses){
-const scores={
-visibility:50,
-expression:50,
-privacy:50,
-interaction:50
 };
 
-responses.forEach(answer=>{
-Object.entries(answer.effect).forEach(([key,amount])=>{
-scores[key]+=amount;
-});
-});
 
-Object.keys(scores).forEach(key=>{
-scores[key]=Math.max(0,Math.min(100,Math.round(scores[key])));
-});
+// ==========================================
+// 3. APPLICATION STATE
+// ==========================================
 
-return scores;
+const app = document.getElementById("app");
+
+let currentQuestion = 0;
+let answers = [];
+let portraits = [];
+
+document
+    .getElementById("startButton")
+    .addEventListener("click", startQuiz);
+
+function make(tag, text, className) {
+
+    const element = document.createElement(tag);
+
+    if (text !== undefined) {
+        element.textContent = text;
+    }
+
+    if (className) {
+        element.className = className;
+    }
+
+    return element;
 }
 
-// 4. PORTRAIT CARD
+function clearPortraits() {
 
-function portraitCard(title,description,identity,filename){
-const card=make("article",undefined,"portrait-card");
+    portraits.forEach(portrait => portrait.stop());
 
-card.append(
-make("h3",title),
-make("p",description)
-);
-
-const portrait=typeof window.createPortrait==="function"
-?window.createPortrait(identity,{
-label:title+": generative particle portrait"
-})
-:null;
-
-if(!portrait){
-card.append(make("p","Portrait unavailable. Check portrait.js.","error"));
-return {card,portrait:null};
+    portraits = [];
 }
 
-portraits.push(portrait);
-card.append(portrait.canvas);
+function focusHeading(heading) {
 
-const download=make("button","Download Portrait");
-download.type="button";
-download.addEventListener("click",()=>portrait.download(filename));
+    heading.tabIndex = -1;
 
-card.append(download);
-return {card,portrait};
+    heading.focus({
+        preventScroll: true
+    });
 }
 
-// 5. RESULTS
+function startQuiz() {
 
-function showResults(){
-clearPortraits();
+    clearPortraits();
 
-const original=calculateIdentity(answers);
-const modified={...original};
+    currentQuestion = 0;
+    answers = [];
 
-app.replaceChildren();
+    showQuestion();
 
-app.append(
-make("p","Algorithmic Identity Profile","eyebrow"),
-make("h1","Your Digital Identity"),
-make("p","This is how our algorithm interprets your answers.")
-);
-
-const scores=make("section",undefined,"scores");
-
-Object.entries(original).forEach(([key,value])=>{
-const card=make("div",undefined,"score-card");
-const label=make("div",undefined,"score-label");
-const bar=make("div",undefined,"score-bar");
-const fill=make("div",undefined,"score-fill");
-
-label.append(make("span",labels[key]),make("span",value+"/100"));
-fill.style.width=value+"%";
-bar.append(fill);
-card.append(label,bar);
-scores.append(card);
-});
-
-app.append(scores);
-
-// 6. ORIGINAL VS MODIFIED PORTRAITS
-
-app.append(
-make("h2","Compare Your Algorithmic Portraits"),
-make("p","The left portrait preserves the original classification. The right portrait responds to your changes.")
-);
-
-const grid=make("section",undefined,"portrait-grid");
-
-const left=portraitCard(
-"Original Portrait",
-"Based on your five questionnaire answers.",
-original,
-"original-digital-identity.png"
-);
-
-const right=portraitCard(
-"Modified Portrait",
-"Changes as you adjust the controls below.",
-modified,
-"modified-digital-identity.png"
-);
-
-grid.append(left.card,right.card);
-app.append(grid);
-
-// 7. CHANGE THE ALGORITHM
-
-const controls=make("section",undefined,"panel");
-
-controls.append(
-make("h2","Change the Algorithm"),
-make("p","Adjust the assigned scores. The person has not changed—only the representation has.")
-);
-
-const sliders={};
-
-Object.keys(original).forEach(key=>{
-const row=make("div",undefined,"control-row");
-const label=make("label");
-const value=make("output",modified[key]+"/100");
-const slider=document.createElement("input");
-
-slider.type="range";
-slider.min="0";
-slider.max="100";
-slider.step="1";
-slider.value=String(modified[key]);
-slider.id="control-"+key;
-label.htmlFor=slider.id;
-
-label.append(make("span",labels[key]),value);
-
-slider.addEventListener("input",()=>{
-modified[key]=Number(slider.value);
-value.textContent=modified[key]+"/100";
-if(right.portrait)right.portrait.update(modified);
-});
-
-row.append(label,slider,make("p",hints[key],"small"));
-controls.append(row);
-sliders[key]={slider,value};
-});
-
-const reset=make("button","Reset Algorithm","secondary");
-
-reset.addEventListener("click",()=>{
-Object.keys(original).forEach(key=>{
-modified[key]=original[key];
-sliders[key].slider.value=String(original[key]);
-sliders[key].value.textContent=original[key]+"/100";
-});
-if(right.portrait)right.portrait.update(modified);
-});
-
-controls.append(reset);
-app.append(controls);
-
-// 8. ALGORITHM TRANSPARENCY
-
-const transparency=make("section",undefined,"panel");
-
-transparency.append(
-make("h2","How Does the Algorithm Work?"),
-make("p","Every score begins at 50/100. Each answer adds or subtracts points. Final scores are limited to 0–100. These rules are artistic design choices, not scientifically validated personality measurements.")
-);
-
-const details=document.createElement("details");
-details.open=true;
-details.append(make("summary","Your Data, Our Assumptions — view your five answers"));
-
-answers.forEach((answer,i)=>{
-const item=make("div",undefined,"rule");
-const changes=Object.entries(answer.effect)
-.map(([key,amount])=>labels[key]+" "+(amount>0?"+":"")+amount)
-.join(" · ");
-
-item.append(
-make("strong",`Question ${i+1}: ${answer.question}`),
-make("p","Your answer: "+answer.selectedOption),
-make("p","Rule applied: "+changes,"delta")
-);
-
-details.append(item);
-});
-
-transparency.append(details);
-
-const allRules=document.createElement("details");
-allRules.append(make("summary","Explore all answer-to-score rules"));
-
-questions.forEach((q,i)=>{
-const group=make("div",undefined,"rule");
-group.append(make("strong",`Question ${i+1}: ${q.question}`));
-
-q.options.forEach(option=>{
-const changes=Object.entries(option.effect)
-.map(([key,amount])=>labels[key]+" "+(amount>0?"+":"")+amount)
-.join(", ");
-
-group.append(make("p",option.text+" → "+changes));
-});
-
-allRules.append(group);
-});
-
-transparency.append(
-allRules,
-make("p","A different designer could choose different questions, categories or weights. These scores are constructed representations, not discovered facts about a person.","small")
-);
-
-app.append(transparency);
-
-// 9. CRITICAL REFLECTION
-
-const reflection=make("section",undefined,"panel");
-
-reflection.append(
-make("h2","Who Controls Your Digital Identity?"),
-make("p","Your answers did not change when you moved the sliders, but your digital portrait did. What does this reveal about the power of people who design classification systems?"),
-make("p","Which behaviours did the questionnaire ignore? Why should posting photos count as expression? Can a privacy preference define a person's identity?"),
-make("p","This is a creative demonstration of datafication, not a psychological test or a real platform profiling system."),
-make("p","Privacy: questionnaire responses and portraits are processed locally in your browser and are not sent to a server.","small")
-);
-
-app.append(reflection);
-
-// 10. ACADEMIC CONTEXT
-
-const academic=make("section",undefined,"panel");
-
-academic.append(
-make("p","Research and Critical Media Theory","eyebrow"),
-make("h2","Academic Context & Critical Reflection"),
-make("p","This artwork draws on research about identity, platforms, data and algorithmic power. The scholars below provide critical perspectives; they do not validate the questionnaire's artistic scores.")
-);
-
-function theory(title,explanation,connection){
-const card=make("article",undefined,"theory-card");
-
-card.append(
-make("h3",title),
-make("p",explanation),
-make("p","Connection to this project: "+connection)
-);
-
-academic.append(card);
+    window.scrollTo(0, 0);
 }
 
-theory(
-"Erving Goffman — Self-Presentation",
-"Goffman examined how people manage impressions of themselves in social situations. His work predates social media, so applying it to online profiles is an interpretation.",
-"The questionnaire captures only selected online behaviours. People may present themselves differently across audiences and contexts."
-);
 
-theory(
-"José van Dijck — Platform Culture",
-"Van Dijck examines how social media platforms shape social connections through technical and economic structures.",
-"The questionnaire reduces varied online practices to fixed categories, encouraging users to ask what platforms choose to measure."
-);
+// ==========================================
+// 4. FIVE QUESTION SCREENS
+// ==========================================
 
-theory(
-"Rob Kitchin — Datafication and Algorithms",
-"Kitchin explores the social implications of data-driven systems and the political dimensions of data and algorithms.",
-"Five answers are transformed into four scores and then into an image. The visible scoring rules expose this process of simplification."
-);
+function showQuestion() {
 
-theory(
-"Safiya Umoja Noble — Algorithmic Power",
-"Noble demonstrates how search technologies can reproduce social inequalities rather than function as neutral systems.",
-"The sliders show how outputs depend on design decisions. This artwork does not model discrimination, but encourages critical questions about algorithmic neutrality."
-);
+    app.replaceChildren();
 
-// 11. REFERENCES
+    const q = questions[currentQuestion];
 
-academic.append(make("h3","References"));
+    const progress = make(
+        "div",
+        undefined,
+        "progress-container"
+    );
 
-const references=make("ol",undefined,"references");
+    progress.setAttribute("role", "progressbar");
+    progress.setAttribute("aria-label", "Questionnaire progress");
+    progress.setAttribute("aria-valuemin", "0");
+    progress.setAttribute("aria-valuemax", String(questions.length));
+    progress.setAttribute("aria-valuenow", String(currentQuestion));
 
-function reference(text,url){
-const item=make("li");
-item.append(document.createTextNode(text+" "));
+    const fill = make(
+        "div",
+        undefined,
+        "progress-fill"
+    );
 
-const link=make("a","Book information");
-link.href=url;
-link.target="_blank";
-link.rel="noopener noreferrer";
+    fill.style.width =
+        (currentQuestion / questions.length * 100) + "%";
 
-item.append(link);
-references.append(item);
+    progress.append(fill);
+
+    const options = make(
+        "div",
+        undefined,
+        "options"
+    );
+
+    q.options.forEach((choice, index) => {
+
+        const button = make("button", choice.text);
+
+        button.type = "button";
+
+        button.addEventListener("click", () => {
+
+            answers.push({
+                question: q.question,
+                selectedOption: choice.text,
+                selectedIndex: index,
+                effect: {...choice.effect}
+            });
+
+            currentQuestion++;
+
+            if (currentQuestion < questions.length) {
+
+                showQuestion();
+
+            } else {
+
+                showResults();
+
+            }
+
+        });
+
+        options.append(button);
+
+    });
+
+    const heading = make(
+        "h1",
+        "Digital Identity Questionnaire"
+    );
+
+    const questionHeading = make("h3", q.question);
+
+    app.append(
+        make("p", "Digital Identity Experiment", "eyebrow"),
+        heading,
+        make(
+            "h2",
+            `Question ${currentQuestion + 1} of ${questions.length}`
+        ),
+        progress,
+        questionHeading,
+        options
+    );
+
+    if (currentQuestion > 0) {
+
+        const back = make(
+            "button",
+            "Previous Question",
+            "secondary"
+        );
+
+        back.type = "button";
+
+        back.addEventListener("click", () => {
+
+            answers.pop();
+
+            currentQuestion--;
+
+            showQuestion();
+
+        });
+
+        app.append(back);
+    }
+
+    focusHeading(questionHeading);
 }
 
-reference(
-"Goffman, E. (1959). The Presentation of Self in Everyday Life. Doubleday.",
-"https://books.google.com/books?q=Erving+Goffman+The+Presentation+of+Self+in+Everyday+Life"
-);
 
-reference(
-"van Dijck, J. (2013). The Culture of Connectivity: A Critical History of Social Media. Oxford University Press.",
-"https://global.oup.com/academic/product/the-culture-of-connectivity-9780199970780"
-);
+// ==========================================
+// 5. NEW: WEIGHTED IDENTITY CALCULATION
+// ==========================================
 
-reference(
-"Kitchin, R. (2014). The Data Revolution: Big Data, Open Data, Data Infrastructures and Their Consequences. SAGE.",
-"https://books.google.com/books?q=Rob+Kitchin+The+Data+Revolution+2014"
-);
+function calculateRawIdentity(
+    responses,
+    mode = "balanced"
+) {
 
-reference(
-"Noble, S. U. (2018). Algorithms of Oppression: How Search Engines Reinforce Racism. NYU Press.",
-"https://nyupress.org/9781479837243/algorithms-of-oppression/"
-);
+    const scores = {
+        visibility: 50,
+        expression: 50,
+        privacy: 50,
+        interaction: 50
+    };
 
-academic.append(
-references,
-make("p","Critical question: If another developer selected different questions and weights, would the same person receive a different digital identity?","small")
-);
+    const weights = algorithmModes[mode].weights;
 
-app.append(academic);
+    responses.forEach(answer => {
 
-// 12. START AGAIN
+        Object.entries(answer.effect).forEach(
+            ([key, amount]) => {
 
-const restart=make("button","Start Again");
-restart.addEventListener("click",startQuiz);
-app.append(restart);
+                scores[key] += amount * weights[key];
+
+            }
+        );
+
+    });
+
+    return scores;
+}
+
+function calculateIdentity(
+    responses,
+    mode = "balanced"
+) {
+
+    const scores = calculateRawIdentity(
+        responses,
+        mode
+    );
+
+    dimensions.forEach(key => {
+
+        scores[key] = Math.max(
+            0,
+            Math.min(
+                100,
+                Math.round(scores[key])
+            )
+        );
+
+    });
+
+    return scores;
+}
+
+function signed(number) {
+
+    const rounded = Math.round(number * 100) / 100;
+
+    return (rounded > 0 ? "+" : "") + rounded;
+}
+
+
+// ==========================================
+// 6. PORTRAIT GENERATION
+// ==========================================
+
+function portraitCard(
+    title,
+    description,
+    identity,
+    filename
+) {
+
+    const card = make(
+        "article",
+        undefined,
+        "portrait-card"
+    );
+
+    const descriptionElement = make(
+        "p",
+        description
+    );
+
+    card.append(
+        make("h3", title),
+        descriptionElement
+    );
+
+    const portrait =
+        typeof window.createPortrait === "function"
+
+        ? window.createPortrait(identity, {
+            label: title + ": generative particle portrait"
+        })
+
+        : null;
+
+    if (!portrait) {
+
+        card.append(
+            make(
+                "p",
+                "Portrait unavailable. Check portrait.js.",
+                "error"
+            )
+        );
+
+        return {
+            card,
+            portrait: null,
+            descriptionElement
+        };
+    }
+
+    portraits.push(portrait);
+
+    card.append(portrait.canvas);
+
+    const download = make(
+        "button",
+        "Download Portrait"
+    );
+
+    download.type = "button";
+
+    download.addEventListener("click", () => {
+
+        const name = typeof filename === "function"
+            ? filename()
+            : filename;
+
+        portrait.download(name);
+
+    });
+
+    card.append(download);
+
+    return {
+        card,
+        portrait,
+        descriptionElement
+    };
+}
+
+
+// ==========================================
+// 7. RESULTS SCREEN
+// ==========================================
+
+function showResults() {
+
+    clearPortraits();
+
+    const original = calculateIdentity(
+        answers,
+        "balanced"
+    );
+
+    const modified = {...original};
+
+    let currentMode = "balanced";
+
+    let manualOverride = false;
+
+    app.replaceChildren();
+
+    const heading = make(
+        "h1",
+        "Your Digital Identity"
+    );
+
+    app.append(
+        make("p", "Algorithmic Identity Profile", "eyebrow"),
+        heading,
+        make(
+            "p",
+            "Your answers have been transformed into four numerical dimensions. These scores represent the assumptions of this system, not objective facts about you."
+        )
+    );
+
+    // Original scores
+
+    const scores = make(
+        "section",
+        undefined,
+        "scores"
+    );
+
+    dimensions.forEach(key => {
+
+        const value = original[key];
+
+        const card = make(
+            "div",
+            undefined,
+            "score-card"
+        );
+
+        const label = make(
+            "div",
+            undefined,
+            "score-label"
+        );
+
+        const bar = make(
+            "div",
+            undefined,
+            "score-bar"
+        );
+
+        const fill = make(
+            "div",
+            undefined,
+            "score-fill"
+        );
+
+        label.append(
+            make("span", labels[key]),
+            make("span", value + "/100")
+        );
+
+        fill.style.width = value + "%";
+
+        bar.append(fill);
+
+        card.append(label, bar);
+
+        scores.append(card);
+
+    });
+
+    app.append(scores);
+
+
+    // ==========================================
+    // 8. SIDE-BY-SIDE PORTRAITS
+    // ==========================================
+
+    app.append(
+        make("h2", "Compare Your Algorithmic Portraits"),
+        make(
+            "p",
+            "The left portrait preserves the original profile. The right portrait responds to different algorithmic rules and manual adjustments."
+        )
+    );
+
+    const grid = make(
+        "section",
+        undefined,
+        "portrait-grid"
+    );
+
+    const left = portraitCard(
+        "Original Portrait",
+        "Your baseline profile using the Balanced Algorithm.",
+        original,
+        "original-digital-identity.png"
+    );
+
+    const right = portraitCard(
+        "Experimental Portrait",
+        "Balanced Algorithm — no manual adjustments.",
+        modified,
+        () => "digital-identity-" +
+            currentMode +
+            (manualOverride ? "-manual" : "") +
+            ".png"
+    );
+
+    grid.append(left.card, right.card);
+
+    app.append(grid);
+
+
+    // ==========================================
+    // 9. NEW: ALGORITHM EXPERIMENT
+    // ==========================================
+
+    const experiment = make(
+        "section",
+        undefined,
+        "panel"
+    );
+
+    experiment.append(
+
+        make("p", "Algorithm Experiment", "eyebrow"),
+
+        make("h2", "Same Person, Different Algorithms"),
+
+        make(
+            "p",
+            "Your five answers will remain unchanged. Switch between three hypothetical algorithms to explore how different design priorities can produce different digital identities."
+        )
+
+    );
+
+    const modeGrid = make(
+        "div",
+        undefined,
+        "mode-grid"
+    );
+
+    const modeButtons = {};
+
+    Object.entries(algorithmModes).forEach(
+        ([key, mode]) => {
+
+            const button = make(
+                "button",
+                mode.name,
+                "mode-button"
+            );
+
+            button.type = "button";
+
+            button.setAttribute(
+                "aria-pressed",
+                String(key === currentMode)
+            );
+
+            button.addEventListener("click", () => {
+
+                applyMode(key);
+
+            });
+
+            modeButtons[key] = button;
+
+            modeGrid.append(button);
+
+        }
+    );
+
+    experiment.append(modeGrid);
+
+    const modeNotice = make(
+        "div",
+        undefined,
+        "notice"
+    );
+
+    const modeTitle = make("strong");
+
+    const modeDescription = make("p");
+
+    const modeStatus = make(
+        "p",
+        undefined,
+        "status"
+    );
+
+    modeStatus.setAttribute("role", "status");
+
+    modeNotice.append(
+        modeTitle,
+        modeDescription,
+        modeStatus
+    );
+
+    experiment.append(modeNotice);
+
+    experiment.append(
+        make("h3", "Current Algorithm Weights")
+    );
+
+    const weightTable = make(
+        "table",
+        undefined,
+        "weight-table"
+    );
+
+    const tableHead = make("thead");
+
+    const header = make("tr");
+
+    ["Identity dimension", "Baseline", "Selected mode"]
+        .forEach(text => {
+
+            const th = make("th", text);
+
+            th.scope = "col";
+
+            header.append(th);
+
+        });
+
+    tableHead.append(header);
+
+    const tableBody = make("tbody");
+
+    const weightCells = {};
+
+    dimensions.forEach(key => {
+
+        const row = make("tr");
+
+        const label = make("th", labels[key]);
+
+        label.scope = "row";
+
+        const currentWeight = make("td", "1.0×");
+
+        row.append(
+            label,
+            make("td", "1.0×"),
+            currentWeight
+        );
+
+        weightCells[key] = currentWeight;
+
+        tableBody.append(row);
+
+    });
+
+    weightTable.append(tableHead, tableBody);
+
+    experiment.append(
+        weightTable,
+        make(
+            "p",
+            "A larger weight amplifies both positive and negative answer effects. Higher weighting does not guarantee a higher score. All weights are illustrative design choices rather than measurements of real platforms.",
+            "small"
+        )
+    );
+
+    app.append(experiment);
+
+
+    // ==========================================
+    // 10. NEW: LIVE SCORE COMPARISON
+    // ==========================================
+
+    const comparison = make(
+        "section",
+        undefined,
+        "panel"
+    );
+
+    comparison.append(
+        make("h2", "Compare Your Identity Scores"),
+        make(
+            "p",
+            "Compare the original scores with the current experimental portrait."
+        )
+    );
+
+    const legend = make(
+        "div",
+        undefined,
+        "legend"
+    );
+
+    function legendItem(text, colour) {
+
+        const item = make(
+            "div",
+            undefined,
+            "legend-item"
+        );
+
+        const dot = make(
+            "span",
+            undefined,
+            "legend-dot"
+        );
+
+        dot.style.background = colour;
+
+        item.append(dot, make("span", text));
+
+        return item;
+    }
+
+    legend.append(
+        legendItem("Original", "#77819d"),
+        legendItem("Experimental", "#a493ff")
+    );
+
+    comparison.append(legend);
+
+    const comparisonCells = {};
+
+    dimensions.forEach(key => {
+
+        const row = make(
+            "div",
+            undefined,
+            "comparison-row"
+        );
+
+        const title = make(
+            "div",
+            undefined,
+            "score-label"
+        );
+
+        const delta = make(
+            "span",
+            "0",
+            "delta"
+        );
+
+        title.append(
+            make("strong", labels[key]),
+            delta
+        );
+
+        const originalLabel = make(
+            "p",
+            "Original: " + original[key] + "/100",
+            "small"
+        );
+
+        const originalBar = make(
+            "div",
+            undefined,
+            "score-bar"
+        );
+
+        const originalFill = make(
+            "div",
+            undefined,
+            "score-fill original-fill"
+        );
+
+        originalFill.style.width =
+            original[key] + "%";
+
+        originalBar.append(originalFill);
+
+        const modifiedLabel = make(
+            "p",
+            "Experimental: " + modified[key] + "/100",
+            "small"
+        );
+
+        const modifiedBar = make(
+            "div",
+            undefined,
+            "score-bar"
+        );
+
+        const modifiedFill = make(
+            "div",
+            undefined,
+            "score-fill modified-fill"
+        );
+
+        modifiedFill.style.width =
+            modified[key] + "%";
+
+        modifiedBar.append(modifiedFill);
+
+        row.append(
+            title,
+            originalLabel,
+            originalBar,
+            modifiedLabel,
+            modifiedBar
+        );
+
+        comparisonCells[key] = {
+            delta,
+            modifiedLabel,
+            modifiedFill
+        };
+
+        comparison.append(row);
+
+    });
+
+    const comparisonSummary = make(
+        "p",
+        undefined,
+        "notice"
+    );
+
+    comparisonSummary.setAttribute(
+        "aria-live",
+        "polite"
+    );
+
+    comparison.append(comparisonSummary);
+
+    app.append(comparison);
+
+
+    // ==========================================
+    // 11. MANUAL OUTPUT ADJUSTMENTS
+    // ==========================================
+
+    const controls = make(
+        "section",
+        undefined,
+        "panel"
+    );
+
+    controls.append(
+
+        make("p", "Counter-Profiling Experiment", "eyebrow"),
+
+        make("h2", "Reclaim Your Representation"),
+
+        make(
+            "p",
+            "The algorithm assigned these scores to you. Now adjust them directly and explore an alternative representation of yourself."
+        ),
+
+        make(
+            "p",
+            "Unlike changing algorithm weights, these sliders override the final scores. They do not change how the questionnaire is calculated.",
+            "small"
+        )
+
+    );
+
+    const sliders = {};
+
+    dimensions.forEach(key => {
+
+        const row = make(
+            "div",
+            undefined,
+            "control-row"
+        );
+
+        const label = make("label");
+
+        const value = make(
+            "output",
+            modified[key] + "/100"
+        );
+
+        const slider = document.createElement("input");
+
+        slider.type = "range";
+        slider.min = "0";
+        slider.max = "100";
+        slider.step = "1";
+        slider.value = String(modified[key]);
+        slider.id = "control-" + key;
+
+        label.htmlFor = slider.id;
+
+        value.setAttribute("for", slider.id);
+
+        label.append(
+            make("span", labels[key]),
+            value
+        );
+
+        slider.addEventListener("input", () => {
+
+            modified[key] = Number(slider.value);
+
+            manualOverride = dimensions.some(
+                dimension =>
+                    modified[dimension] !==
+                    calculateIdentity(
+                        answers,
+                        currentMode
+                    )[dimension]
+            );
+
+            refreshExperiment();
+
+        });
+
+        row.append(
+            label,
+            slider,
+            make("p", hints[key], "small")
+        );
+
+        controls.append(row);
+
+        sliders[key] = {
+            slider,
+            value
+        };
+
+    });
+
+    const resetManual = make(
+        "button",
+        "Reset Manual Adjustments",
+        "secondary"
+    );
+
+    resetManual.type = "button";
+
+    resetManual.addEventListener("click", () => {
+
+        applyMode(currentMode);
+
+    });
+
+    const resetAll = make(
+        "button",
+        "Reset Algorithm",
+        "secondary"
+    );
+
+    resetAll.type = "button";
+
+    resetAll.addEventListener("click", () => {
+
+        applyMode("balanced");
+
+    });
+
+    controls.append(
+        resetManual,
+        resetAll
+    );
+
+    app.append(controls);
+
+
+    // ==========================================
+    // 12. ALGORITHM TRANSPARENCY
+    // ==========================================
+
+    const transparency = make(
+        "section",
+        undefined,
+        "panel"
+    );
+
+    transparency.append(
+
+        make("h2", "How Does the Algorithm Work?"),
+
+        make(
+            "p",
+            "Each dimension starts at 50. Every selected answer adds or subtracts points. The selected algorithm multiplies each answer effect by its corresponding dimension weight."
+        ),
+
+        make(
+            "p",
+            "Final score = 50 + sum of weighted answer effects. The result is rounded and limited to the range 0–100.",
+            "notice"
+        ),
+
+        make(
+            "p",
+            "The categories, scoring rules and weights are designed for artistic experimentation. They have not been scientifically validated."
+        )
+
+    );
+
+    const details = make("details");
+
+    details.open = true;
+
+    details.append(
+        make(
+            "summary",
+            "Your Data, Our Assumptions — View Your Five Answers"
+        )
+    );
+
+    const answerRuleRows = [];
+
+    answers.forEach((answer, index) => {
+
+        const item = make(
+            "div",
+            undefined,
+            "rule"
+        );
+
+        const baseChanges = Object.entries(answer.effect)
+            .map(
+                ([key, amount]) =>
+                    labels[key] + " " + signed(amount)
+            )
+            .join(" · ");
+
+        const weightedRule = make("p");
+
+        item.append(
+            make(
+                "strong",
+                `Question ${index + 1}: ${answer.question}`
+            ),
+            make(
+                "p",
+                "Your answer: " + answer.selectedOption
+            ),
+            make(
+                "p",
+                "Base rule: " + baseChanges
+            ),
+            weightedRule
+        );
+
+        answerRuleRows.push({
+            answer,
+            weightedRule
+        });
+
+        details.append(item);
+
+    });
+
+    transparency.append(details);
+
+    const calculationDetails = make("details");
+
+    calculationDetails.append(
+        make(
+            "summary",
+            "View Full Score Calculations"
+        )
+    );
+
+    const calculationRows = {};
+
+    dimensions.forEach(key => {
+
+        const row = make(
+            "div",
+            undefined,
+            "rule"
+        );
+
+        const calculation = make("p");
+
+        row.append(
+            make("strong", labels[key]),
+            calculation
+        );
+
+        calculationRows[key] = calculation;
+
+        calculationDetails.append(row);
+
+    });
+
+    transparency.append(calculationDetails);
+
+    const allRules = make("details");
+
+    allRules.append(
+        make(
+            "summary",
+            "Explore All Answer-to-Score Rules"
+        )
+    );
+
+    questions.forEach((q, index) => {
+
+        const group = make(
+            "div",
+            undefined,
+            "rule"
+        );
+
+        group.append(
+            make(
+                "strong",
+                `Question ${index + 1}: ${q.question}`
+            )
+        );
+
+        q.options.forEach(option => {
+
+            const changes = Object.entries(option.effect)
+                .map(
+                    ([key, amount]) =>
+                        labels[key] + " " + signed(amount)
+                )
+                .join(", ");
+
+            group.append(
+                make(
+                    "p",
+                    option.text + " → " + changes
+                )
+            );
+
+        });
+
+        allRules.append(group);
+
+    });
+
+    transparency.append(
+
+        allRules,
+
+        make(
+            "p",
+            "A different designer could choose different dimensions, questions and weights. Algorithmic identities are constructed representations rather than discovered truths.",
+            "small"
+        )
+
+    );
+
+    app.append(transparency);
+
+
+    // ==========================================
+    // 13. CRITICAL REFLECTION
+    // ==========================================
+
+    const reflection = make(
+        "section",
+        undefined,
+        "panel"
+    );
+
+    reflection.append(
+
+        make("p", "Critical Reflection", "eyebrow"),
+
+        make("h2", "Who Controls Your Digital Identity?"),
+
+        make(
+            "p",
+            "The same answers can produce different scores when the algorithm changes. This demonstrates that numerical profiles depend not only on personal behaviour but also on the decisions of system designers."
+        ),
+
+        make(
+            "h3",
+            "Datafication and Reduction"
+        ),
+
+        make(
+            "p",
+            "Translating complex online practices into four numerical dimensions makes identity easier to process and visualise. However, this process removes context, ambiguity and personal experience."
+        ),
+
+        make(
+            "h3",
+            "Algorithmic Priorities"
+        ),
+
+        make(
+            "p",
+            "The engagement-focused and privacy-focused modes illustrate competing design priorities. Neither represents an objectively correct interpretation of identity. Their weights are hypothetical and do not reproduce the algorithms of actual social media companies."
+        ),
+
+        make(
+            "h3",
+            "User Agency"
+        ),
+
+        make(
+            "p",
+            "The manual controls invite users to challenge their assigned representation. This creates a contrast between classification by a system and self-representation by an individual. Real platforms may offer considerably less control over inferred profiles."
+        ),
+
+        make(
+            "h3",
+            "Visual Representation"
+        ),
+
+        make(
+            "p",
+            "Brightness, particle density, masking and movement translate numerical information into a visual experience. These mappings are also subjective artistic choices. A brighter or denser portrait does not represent a better or more valuable person."
+        )
+
+    );
+
+    const prompts = make(
+        "ul",
+        undefined,
+        "references"
+    );
+
+    [
+        "Who decides which online behaviours are worth measuring?",
+        "What aspects of identity are excluded by this questionnaire?",
+        "Can a platform accurately understand a person through limited behavioural data?",
+        "How might different commercial or social priorities influence classification?",
+        "Should users be able to inspect and challenge their algorithmic profiles?"
+    ].forEach(question => {
+
+        prompts.append(
+            make("li", question)
+        );
+
+    });
+
+    reflection.append(
+        make("h3", "Questions to Consider"),
+        prompts
+    );
+
+    app.append(reflection);
+
+
+    // ==========================================
+    // 14. ACADEMIC CONTEXT
+    // ==========================================
+
+    const academic = make(
+        "section",
+        undefined,
+        "panel"
+    );
+
+    academic.append(
+
+        make(
+            "p",
+            "Research and Critical Media Theory",
+            "eyebrow"
+        ),
+
+        make("h2", "Academic Context"),
+
+        make(
+            "p",
+            "The following research provides critical perspectives on self-presentation, platform culture, datafication and algorithmic power. These sources inform the project's conceptual framework rather than validate its scoring system."
+        )
+
+    );
+
+    function theory(
+        title,
+        explanation,
+        connection
+    ) {
+
+        const card = make(
+            "article",
+            undefined,
+            "theory-card"
+        );
+
+        card.append(
+            make("h3", title),
+            make("p", explanation),
+            make(
+                "p",
+                "Connection to this project: " + connection
+            )
+        );
+
+        academic.append(card);
+    }
+
+    theory(
+
+        "Erving Goffman (1959) — Self-Presentation",
+
+        "Goffman's account of impression management considers how people present themselves differently across social contexts. Applying this framework to online participation extends a theory developed before social media.",
+
+        "The questionnaire captures a limited selection of online practices. The manual adjustment experiment highlights the difference between an assigned profile and a person's chosen self-representation."
+
+    );
+
+    theory(
+
+        "José van Dijck (2013) — Platform Culture",
+
+        "Van Dijck examines the technological, cultural and economic processes through which social media platforms organise connectivity.",
+
+        "The different algorithm modes demonstrate how system priorities influence the interpretation of the same behavioural information. They are hypothetical models, not empirical reconstructions of commercial platforms."
+
+    );
+
+    theory(
+
+        "Rob Kitchin (2014) — Datafication",
+
+        "Kitchin examines the wider social and political implications of data infrastructures and data-driven practices.",
+
+        "The project transforms behavioural answers into numerical scores and then into visual particles. Showing the intermediate calculations makes this process of abstraction and reduction visible."
+
+    );
+
+    theory(
+
+        "Safiya Umoja Noble (2018) — Algorithmic Power",
+
+        "Noble's research on search engines challenges the assumption that algorithmic systems are neutral, demonstrating how they can reproduce racialised and gendered inequalities.",
+
+        "The adjustable weights expose how classification depends on design decisions. This artwork does not simulate racial or gender discrimination, but uses a simplified experiment to encourage questions about algorithmic neutrality and power."
+
+    );
+
+    academic.append(
+        make("h3", "References")
+    );
+
+    const references = make(
+        "ol",
+        undefined,
+        "references"
+    );
+
+    function reference(text, url) {
+
+        const item = make("li");
+
+        item.append(
+            document.createTextNode(text + " ")
+        );
+
+        const link = make(
+            "a",
+            "Book information"
+        );
+
+        link.href = url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+
+        item.append(link);
+
+        references.append(item);
+    }
+
+    reference(
+        "Goffman, E. (1959). The Presentation of Self in Everyday Life. Doubleday.",
+        "https://books.google.com/books?q=Erving+Goffman+The+Presentation+of+Self+in+Everyday+Life"
+    );
+
+    reference(
+        "van Dijck, J. (2013). The Culture of Connectivity: A Critical History of Social Media. Oxford University Press.",
+        "https://global.oup.com/academic/product/the-culture-of-connectivity-9780199970780"
+    );
+
+    reference(
+        "Kitchin, R. (2014). The Data Revolution: Big Data, Open Data, Data Infrastructures and Their Consequences. SAGE.",
+        "https://books.google.com/books?q=Rob+Kitchin+The+Data+Revolution+2014"
+    );
+
+    reference(
+        "Noble, S. U. (2018). Algorithms of Oppression: How Search Engines Reinforce Racism. NYU Press.",
+        "https://nyupress.org/9781479837243/algorithms-of-oppression/"
+    );
+
+    academic.append(references);
+
+    app.append(academic);
+
+
+    // ==========================================
+    // 15. ETHICS AND LIMITATIONS
+    // ==========================================
+
+    const limitations = make(
+        "section",
+        undefined,
+        "panel"
+    );
+
+    limitations.append(
+
+        make("h2", "Ethics, Privacy and Limitations"),
+
+        make(
+            "p",
+            "This project is a proof-of-concept artwork and educational experiment. It should not be used to diagnose personality, predict behaviour or make decisions about individuals."
+        ),
+
+        make("h3", "Data Privacy"),
+
+        make(
+            "p",
+            "Questionnaire answers, scores and portraits are processed in temporary browser memory. This application does not transmit questionnaire responses to a server, maintain a user database or require an account. Ordinary website hosting and external reference links may still involve standard network requests."
+        ),
+
+        make("h3", "Methodological Limitations")
+
+    );
+
+    const limitationList = make(
+        "ul",
+        undefined,
+        "references"
+    );
+
+    [
+
+        "Five self-reported answers cannot capture the complexity of a person's digital identity.",
+
+        "The questionnaire assumes that online behaviours can be represented through four predefined dimensions.",
+
+        "Scoring values and algorithm weights are subjective artistic parameters rather than validated empirical measurements.",
+
+        "The three modes are simplified hypothetical systems and do not model the full complexity of commercial recommendation or profiling algorithms.",
+
+        "Limiting scores to 0–100 can conceal differences when calculated values exceed those boundaries.",
+
+        "Canvas-based portraits communicate visually, which may limit accessibility for some users. Numerical scores and descriptions provide an alternative representation."
+
+    ].forEach(text => {
+
+        limitationList.append(
+            make("li", text)
+        );
+
+    });
+
+    limitations.append(
+
+        limitationList,
+
+        make("h3", "Future Development"),
+
+        make(
+            "p",
+            "Potential improvements include user evaluation, additional accessibility testing, more flexible identity categories and research-informed scoring methods. These improvements would help examine how different audiences interpret and challenge algorithmic representations."
+        )
+
+    );
+
+    app.append(limitations);
+
+
+    // ==========================================
+    // 16. NEW: LIVE EXPERIMENT UPDATES
+    // ==========================================
+
+    function refreshExperiment() {
+
+        const mode = algorithmModes[currentMode];
+
+        const modeScores = calculateIdentity(
+            answers,
+            currentMode
+        );
+
+        const rawScores = calculateRawIdentity(
+            answers,
+            currentMode
+        );
+
+        Object.entries(modeButtons).forEach(
+            ([key, button]) => {
+
+                const selected = key === currentMode;
+
+                button.classList.toggle(
+                    "active",
+                    selected
+                );
+
+                button.setAttribute(
+                    "aria-pressed",
+                    String(selected)
+                );
+
+            }
+        );
+
+        modeTitle.textContent = mode.name;
+
+        modeDescription.textContent =
+            mode.description;
+
+        modeStatus.textContent = manualOverride
+
+            ? "Manual output adjustments are active."
+
+            : "Algorithmic scores are calculated from your unchanged answers.";
+
+        right.descriptionElement.textContent =
+            mode.name +
+            (manualOverride
+                ? " — manually adjusted."
+                : " — calculated scores.");
+
+        dimensions.forEach(key => {
+
+            weightCells[key].textContent =
+                mode.weights[key].toFixed(1) + "×";
+
+            sliders[key].slider.value =
+                String(modified[key]);
+
+            sliders[key].value.textContent =
+                modified[key] + "/100";
+
+            const cell = comparisonCells[key];
+
+            const difference =
+                modified[key] - original[key];
+
+            cell.delta.textContent =
+                signed(difference);
+
+            cell.modifiedLabel.textContent =
+                "Experimental: " + modified[key] + "/100";
+
+            cell.modifiedFill.style.width =
+                modified[key] + "%";
+
+            const weightedEffects = answers
+                .filter(answer =>
+                    Object.prototype.hasOwnProperty.call(
+                        answer.effect,
+                        key
+                    )
+                )
+                .map(answer =>
+                    `${signed(answer.effect[key])} × ${mode.weights[key].toFixed(1)}`
+                );
+
+            const formula =
+                "50" +
+                weightedEffects.map(
+                    effect => " + (" + effect + ")"
+                ).join("");
+
+            calculationRows[key].textContent =
+                formula +
+                " = " +
+                (Math.round(rawScores[key] * 100) / 100) +
+                " → Final algorithm score: " +
+                modeScores[key] +
+                "/100" +
+                (
+                    modified[key] !== modeScores[key]
+                    ? " → Manual output: " + modified[key] + "/100"
+                    : ""
+                );
+
+        });
+
+        answerRuleRows.forEach(
+            ({answer, weightedRule}) => {
+
+                const changes = Object.entries(answer.effect)
+                    .map(([key, amount]) => {
+
+                        const weight = mode.weights[key];
+
+                        return labels[key] + ": " +
+                            signed(amount) + " × " +
+                            weight.toFixed(1) + " = " +
+                            signed(amount * weight);
+
+                    })
+                    .join(" · ");
+
+                weightedRule.textContent =
+                    "Weighted rule: " + changes;
+
+                weightedRule.className = "delta";
+
+            }
+        );
+
+        const changed = dimensions.filter(
+            key => modified[key] !== original[key]
+        );
+
+        const totalDifference = dimensions.reduce(
+            (sum, key) =>
+                sum + Math.abs(
+                    modified[key] - original[key]
+                ),
+            0
+        );
+
+        const clipped = dimensions.filter(
+            key => rawScores[key] < 0 ||
+                   rawScores[key] > 100
+        );
+
+        let summaryText = "";
+
+        if (changed.length === 0) {
+
+            summaryText =
+                "The current displayed scores match the original profile. Try another algorithm or adjust the sliders. Some weighting changes may produce the same output because of rounding or score limits.";
+
+        } else {
+
+            summaryText =
+                changed.length +
+                " of 4 identity dimensions differ from the original profile, with a total absolute difference of " +
+                totalDifference +
+                " score points. Your questionnaire answers have not changed.";
+
+        }
+
+        if (manualOverride) {
+
+            summaryText +=
+                " This comparison includes user-selected output adjustments.";
+
+        }
+
+        if (clipped.length > 0) {
+
+            summaryText +=
+                " Score limits affect " +
+                clipped.map(key => labels[key]).join(", ") +
+                ", potentially hiding differences in the underlying calculations.";
+
+        }
+
+        comparisonSummary.textContent = summaryText;
+
+        if (right.portrait) {
+
+            right.portrait.update(modified);
+
+        }
+
+    }
+
+    function applyMode(mode) {
+
+        if (
+            !Object.prototype.hasOwnProperty.call(
+                algorithmModes,
+                mode
+            )
+        ) {
+
+            return;
+
+        }
+
+        currentMode = mode;
+
+        manualOverride = false;
+
+        const nextScores = calculateIdentity(
+            answers,
+            currentMode
+        );
+
+        Object.assign(
+            modified,
+            nextScores
+        );
+
+        refreshExperiment();
+
+    }
+
+
+    // ==========================================
+    // 17. RESTART
+    // ==========================================
+
+    const restart = make(
+        "button",
+        "Start Again"
+    );
+
+    restart.type = "button";
+
+    restart.addEventListener("click", startQuiz);
+
+    app.append(
+
+        restart,
+
+        make(
+            "p",
+            "WHO AM I ONLINE? — A Critical Digital Identity Experiment",
+            "small"
+        )
+
+    );
+
+    applyMode("balanced");
+
+    window.scrollTo(0, 0);
+
+    focusHeading(heading);
 
 }
+
 </script>
+
 </body>
 </html>
+
 
