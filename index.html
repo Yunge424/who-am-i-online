@@ -1,12 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
 <title>Who Am I Online? | Digital Identity Lab</title>
 
 <style>
+
 * {
     box-sizing: border-box;
 }
@@ -61,7 +63,8 @@ button:hover {
 
 button:focus-visible,
 input:focus-visible,
-summary:focus-visible {
+summary:focus-visible,
+a:focus-visible {
     outline: 3px solid white;
     outline-offset: 3px;
 }
@@ -236,7 +239,7 @@ summary {
 }
 
 .references li {
-    margin-bottom: 12px;
+    margin-bottom: 18px;
 }
 
 .small {
@@ -246,8 +249,6 @@ summary {
 .error {
     color: #ffb3bd;
 }
-
-/* NEW: Algorithm experiment */
 
 .mode-grid {
     display: grid;
@@ -338,7 +339,30 @@ summary {
     font-weight: bold;
 }
 
+.citation {
+    color: #c6b9ff;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.reference-link {
+    display: inline-block;
+    margin-top: 5px;
+}
+
+.theory-card {
+    scroll-margin-top: 20px;
+}
+
+footer {
+    margin-top: 40px;
+    padding: 20px;
+    color: #c6c9dd;
+    font-size: 13px;
+}
+
 @media (max-width: 680px) {
+
     main {
         padding: 34px 18px;
     }
@@ -360,14 +384,20 @@ summary {
     .portrait-card {
         padding: 16px;
     }
+
 }
 
 @media (prefers-reduced-motion: reduce) {
+
     * {
         transition: none !important;
+        scroll-behavior: auto !important;
     }
+
 }
+
 </style>
+
 </head>
 
 <body>
@@ -407,6 +437,10 @@ summary {
         locally in your browser.
     </p>
 
+    <p class="small">
+        COMM2754 — Critical Programming Project
+    </p>
+
 </main>
 
 <script src="portrait.js"></script>
@@ -420,8 +454,10 @@ summary {
 // ==========================================
 
 const questions = [
+
     {
         question: "How do you usually use social media?",
+
         options: [
             {
                 text: "Sharing my life",
@@ -441,8 +477,10 @@ const questions = [
             }
         ]
     },
+
     {
         question: "How do you prefer to express yourself online?",
+
         options: [
             {
                 text: "Photos and videos",
@@ -462,8 +500,10 @@ const questions = [
             }
         ]
     },
+
     {
         question: "How important is online privacy to you?",
+
         options: [
             {
                 text: "Extremely important",
@@ -483,8 +523,10 @@ const questions = [
             }
         ]
     },
+
     {
         question: "What do you usually share online?",
+
         options: [
             {
                 text: "My everyday life",
@@ -504,8 +546,10 @@ const questions = [
             }
         ]
     },
+
     {
         question: "How should online platforms understand you?",
+
         options: [
             {
                 text: "Through my interests",
@@ -525,6 +569,7 @@ const questions = [
             }
         ]
     }
+
 ];
 
 const labels = {
@@ -545,55 +590,182 @@ const dimensions = Object.keys(labels);
 
 
 // ==========================================
-// 2. NEW: EXPERIMENTAL ALGORITHM MODES
+// 2. ALTERNATIVE ALGORITHM MODES
 // ==========================================
 
 const algorithmModes = {
 
     balanced: {
+
         name: "Balanced Algorithm",
-        short: "Balanced",
+
         description:
             "Uses the original scoring rules without changing their weights.",
+
         weights: {
             visibility: 1,
             expression: 1,
             privacy: 1,
             interaction: 1
         }
+
     },
 
     engagement: {
+
         name: "Engagement-focused Algorithm",
-        short: "Engagement",
+
         description:
             "Amplifies the effects of answers associated with visibility, expression and interaction, while reducing the influence of privacy-related answers.",
+
         weights: {
             visibility: 1.5,
             expression: 1.4,
             privacy: 0.6,
             interaction: 1.8
         }
+
     },
 
     privacy: {
+
         name: "Privacy-focused Algorithm",
-        short: "Privacy",
+
         description:
             "Amplifies the effects of privacy-related answers while reducing the influence of public visibility and engagement.",
+
         weights: {
             visibility: 0.6,
             expression: 0.8,
             privacy: 1.8,
             interaction: 0.7
         }
+
     }
 
 };
 
 
 // ==========================================
-// 3. APPLICATION STATE
+// 3. ACADEMIC REFERENCES
+// ==========================================
+
+// The references below provide critical
+// perspectives rather than scientific
+// validation of the scoring system.
+
+const academicReferences = {
+
+    bucher2017: {
+
+        citation: "Bucher, 2017",
+
+        text:
+            "Bucher, T. 2017. The algorithmic imaginary: exploring the ordinary affects of Facebook algorithms. Information, Communication & Society. 20(1), pp.30–44.",
+
+        url:
+            "https://doi.org/10.1080/1369118X.2016.1154086",
+
+        linkLabel:
+            "Journal article / DOI"
+
+    },
+
+    cheney2011: {
+
+        citation: "Cheney-Lippold, 2011",
+
+        text:
+            "Cheney-Lippold, J. 2011. A new algorithmic identity: soft biopolitics and the modulation of control. Theory, Culture & Society. 28(6), pp.164–181.",
+
+        url:
+            "https://doi.org/10.1177/0263276411424420",
+
+        linkLabel:
+            "Journal article / DOI"
+
+    },
+
+    goffman1959: {
+
+        citation: "Goffman, 1959",
+
+        text:
+            "Goffman, E. 1959. The Presentation of Self in Everyday Life. New York: Doubleday.",
+
+        url:
+            "https://books.google.com/books?q=Erving+Goffman+The+Presentation+of+Self+in+Everyday+Life",
+
+        linkLabel:
+            "Book information"
+
+    },
+
+    kitchin2014: {
+
+        citation: "Kitchin, 2014",
+
+        text:
+            "Kitchin, R. 2014. The Data Revolution: Big Data, Open Data, Data Infrastructures and Their Consequences. London: SAGE.",
+
+        url:
+            "https://books.google.com/books?q=Rob+Kitchin+The+Data+Revolution+2014",
+
+        linkLabel:
+            "Book information"
+
+    },
+
+    noble2018: {
+
+        citation: "Noble, 2018",
+
+        text:
+            "Noble, S.U. 2018. Algorithms of Oppression: How Search Engines Reinforce Racism. New York: New York University Press.",
+
+        url:
+            "https://nyupress.org/9781479837243/algorithms-of-oppression/",
+
+        linkLabel:
+            "Publisher website"
+
+    },
+
+    vandijck2013: {
+
+        citation: "van Dijck, 2013",
+
+        text:
+            "van Dijck, J. 2013. The Culture of Connectivity: A Critical History of Social Media. New York: Oxford University Press.",
+
+        url:
+            "https://doi.org/10.1093/acprof:oso/9780199970773.001.0001",
+
+        linkLabel:
+            "Book information / DOI"
+
+    },
+
+    vandijck2014: {
+
+        citation: "van Dijck, 2014",
+
+        text:
+            "van Dijck, J. 2014. Datafication, dataism and dataveillance: Big Data between scientific paradigm and ideology. Surveillance & Society. 12(2), pp.197–208.",
+
+        url:
+            "https://doi.org/10.24908/ss.v12i2.4776",
+
+        linkLabel:
+            "Open access journal article / DOI"
+
+    }
+
+};
+
+
+// ==========================================
+// 4. APPLICATION STATE AND HELPERS
 // ==========================================
 
 const app = document.getElementById("app");
@@ -619,6 +791,26 @@ function make(tag, text, className) {
     }
 
     return element;
+
+}
+
+function makeButton(text, callback, className) {
+
+    const button = make(
+        "button",
+        text,
+        className
+    );
+
+    button.type = "button";
+
+    button.addEventListener(
+        "click",
+        callback
+    );
+
+    return button;
+
 }
 
 function clearPortraits() {
@@ -626,6 +818,7 @@ function clearPortraits() {
     portraits.forEach(portrait => portrait.stop());
 
     portraits = [];
+
 }
 
 function focusHeading(heading) {
@@ -635,6 +828,62 @@ function focusHeading(heading) {
     heading.focus({
         preventScroll: true
     });
+
+}
+
+function externalLink(text, url) {
+
+    const link = make("a", text);
+
+    link.href = url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+
+    return link;
+
+}
+
+// Creates Harvard author–date citations
+// linked to the reference list.
+
+function citedParagraph(text, referenceIds) {
+
+    const paragraph = make("p");
+
+    paragraph.append(
+        document.createTextNode(text + " (")
+    );
+
+    referenceIds.forEach((id, index) => {
+
+        const reference = academicReferences[id];
+
+        if (index > 0) {
+
+            paragraph.append(
+                document.createTextNode("; ")
+            );
+
+        }
+
+        const link = make(
+            "a",
+            reference.citation,
+            "citation"
+        );
+
+        link.href = "#ref-" + id;
+
+        paragraph.append(link);
+
+    });
+
+    paragraph.append(
+        document.createTextNode(").")
+    );
+
+    return paragraph;
+
 }
 
 function startQuiz() {
@@ -647,11 +896,12 @@ function startQuiz() {
     showQuestion();
 
     window.scrollTo(0, 0);
+
 }
 
 
 // ==========================================
-// 4. FIVE QUESTION SCREENS
+// 5. INTERACTIVE QUESTIONNAIRE
 // ==========================================
 
 function showQuestion() {
@@ -666,11 +916,30 @@ function showQuestion() {
         "progress-container"
     );
 
-    progress.setAttribute("role", "progressbar");
-    progress.setAttribute("aria-label", "Questionnaire progress");
-    progress.setAttribute("aria-valuemin", "0");
-    progress.setAttribute("aria-valuemax", String(questions.length));
-    progress.setAttribute("aria-valuenow", String(currentQuestion));
+    progress.setAttribute(
+        "role",
+        "progressbar"
+    );
+
+    progress.setAttribute(
+        "aria-label",
+        "Questionnaire progress"
+    );
+
+    progress.setAttribute(
+        "aria-valuemin",
+        "0"
+    );
+
+    progress.setAttribute(
+        "aria-valuemax",
+        String(questions.length)
+    );
+
+    progress.setAttribute(
+        "aria-valuenow",
+        String(currentQuestion)
+    );
 
     const fill = make(
         "div",
@@ -691,85 +960,103 @@ function showQuestion() {
 
     q.options.forEach((choice, index) => {
 
-        const button = make("button", choice.text);
+        const button = makeButton(
+            choice.text,
+            () => {
 
-        button.type = "button";
+                answers.push({
 
-        button.addEventListener("click", () => {
+                    question: q.question,
 
-            answers.push({
-                question: q.question,
-                selectedOption: choice.text,
-                selectedIndex: index,
-                effect: {...choice.effect}
-            });
+                    selectedOption: choice.text,
 
-            currentQuestion++;
+                    selectedIndex: index,
 
-            if (currentQuestion < questions.length) {
+                    effect: {...choice.effect}
 
-                showQuestion();
+                });
 
-            } else {
+                currentQuestion++;
 
-                showResults();
+                if (currentQuestion < questions.length) {
+
+                    showQuestion();
+
+                } else {
+
+                    showResults();
+
+                }
 
             }
-
-        });
+        );
 
         options.append(button);
 
     });
 
-    const heading = make(
-        "h1",
-        "Digital Identity Questionnaire"
+    const questionHeading = make(
+        "h3",
+        q.question
     );
 
-    const questionHeading = make("h3", q.question);
-
     app.append(
-        make("p", "Digital Identity Experiment", "eyebrow"),
-        heading,
+
+        make(
+            "p",
+            "Digital Identity Experiment",
+            "eyebrow"
+        ),
+
+        make(
+            "h1",
+            "Digital Identity Questionnaire"
+        ),
+
         make(
             "h2",
             `Question ${currentQuestion + 1} of ${questions.length}`
         ),
+
         progress,
+
         questionHeading,
+
         options
+
     );
 
     if (currentQuestion > 0) {
 
-        const back = make(
-            "button",
+        const back = makeButton(
+
             "Previous Question",
+
+            () => {
+
+                answers.pop();
+
+                currentQuestion--;
+
+                showQuestion();
+
+            },
+
             "secondary"
+
         );
 
-        back.type = "button";
-
-        back.addEventListener("click", () => {
-
-            answers.pop();
-
-            currentQuestion--;
-
-            showQuestion();
-
-        });
-
         app.append(back);
+
     }
 
     focusHeading(questionHeading);
+
 }
 
 
 // ==========================================
-// 5. NEW: WEIGHTED IDENTITY CALCULATION
+// 6. WEIGHTED IDENTITY CALCULATION
 // ==========================================
 
 function calculateRawIdentity(
@@ -778,10 +1065,12 @@ function calculateRawIdentity(
 ) {
 
     const scores = {
+
         visibility: 50,
         expression: 50,
         privacy: 50,
         interaction: 50
+
     };
 
     const weights = algorithmModes[mode].weights;
@@ -799,6 +1088,7 @@ function calculateRawIdentity(
     });
 
     return scores;
+
 }
 
 function calculateIdentity(
@@ -814,28 +1104,34 @@ function calculateIdentity(
     dimensions.forEach(key => {
 
         scores[key] = Math.max(
+
             0,
+
             Math.min(
                 100,
                 Math.round(scores[key])
             )
+
         );
 
     });
 
     return scores;
+
 }
 
 function signed(number) {
 
-    const rounded = Math.round(number * 100) / 100;
+    const rounded =
+        Math.round(number * 100) / 100;
 
     return (rounded > 0 ? "+" : "") + rounded;
+
 }
 
 
 // ==========================================
-// 6. PORTRAIT GENERATION
+// 7. GENERATIVE PORTRAIT CARDS
 // ==========================================
 
 function portraitCard(
@@ -857,15 +1153,20 @@ function portraitCard(
     );
 
     card.append(
+
         make("h3", title),
+
         descriptionElement
+
     );
 
     const portrait =
         typeof window.createPortrait === "function"
 
         ? window.createPortrait(identity, {
+
             label: title + ": generative particle portrait"
+
         })
 
         : null;
@@ -873,53 +1174,70 @@ function portraitCard(
     if (!portrait) {
 
         card.append(
+
             make(
+
                 "p",
+
                 "Portrait unavailable. Check portrait.js.",
+
                 "error"
+
             )
+
         );
 
         return {
+
             card,
+
             portrait: null,
+
             descriptionElement
+
         };
+
     }
 
     portraits.push(portrait);
 
     card.append(portrait.canvas);
 
-    const download = make(
-        "button",
-        "Download Portrait"
+    const download = makeButton(
+
+        "Download Portrait",
+
+        () => {
+
+            const name = typeof filename === "function"
+
+                ? filename()
+
+                : filename;
+
+            portrait.download(name);
+
+        }
+
     );
-
-    download.type = "button";
-
-    download.addEventListener("click", () => {
-
-        const name = typeof filename === "function"
-            ? filename()
-            : filename;
-
-        portrait.download(name);
-
-    });
 
     card.append(download);
 
     return {
+
         card,
+
         portrait,
+
         descriptionElement
+
     };
+
 }
 
 
 // ==========================================
-// 7. RESULTS SCREEN
+// 8. RESULTS SCREEN
 // ==========================================
 
 function showResults() {
@@ -945,15 +1263,29 @@ function showResults() {
     );
 
     app.append(
-        make("p", "Algorithmic Identity Profile", "eyebrow"),
+
+        make(
+            "p",
+            "Algorithmic Identity Profile",
+            "eyebrow"
+        ),
+
         heading,
+
         make(
             "p",
             "Your answers have been transformed into four numerical dimensions. These scores represent the assumptions of this system, not objective facts about you."
-        )
-    );
+        ),
 
-    // Original scores
+        citedParagraph(
+
+            "Algorithmic identities can be understood as classifications inferred from behavioural information",
+
+            ["cheney2011"]
+
+        )
+
+    );
 
     const scores = make(
         "section",
@@ -990,8 +1322,11 @@ function showResults() {
         );
 
         label.append(
+
             make("span", labels[key]),
+
             make("span", value + "/100")
+
         );
 
         fill.style.width = value + "%";
@@ -1007,16 +1342,22 @@ function showResults() {
     app.append(scores);
 
 
-    // ==========================================
-    // 8. SIDE-BY-SIDE PORTRAITS
-    // ==========================================
+// ==========================================
+// 9. ORIGINAL VS EXPERIMENTAL PORTRAITS
+// ==========================================
 
     app.append(
-        make("h2", "Compare Your Algorithmic Portraits"),
+
+        make(
+            "h2",
+            "Compare Your Algorithmic Portraits"
+        ),
+
         make(
             "p",
-            "The left portrait preserves the original profile. The right portrait responds to different algorithmic rules and manual adjustments."
+            "The left portrait preserves the original identity profile. The right portrait responds to different algorithmic rules and manual adjustments."
         )
+
     );
 
     const grid = make(
@@ -1026,20 +1367,35 @@ function showResults() {
     );
 
     const left = portraitCard(
+
         "Original Portrait",
+
         "Your baseline profile using the Balanced Algorithm.",
+
         original,
+
         "original-digital-identity.png"
+
     );
 
     const right = portraitCard(
+
         "Experimental Portrait",
+
         "Balanced Algorithm — no manual adjustments.",
+
         modified,
-        () => "digital-identity-" +
+
+        () =>
+
+            "digital-identity-" +
+
             currentMode +
+
             (manualOverride ? "-manual" : "") +
+
             ".png"
+
     );
 
     grid.append(left.card, right.card);
@@ -1047,9 +1403,9 @@ function showResults() {
     app.append(grid);
 
 
-    // ==========================================
-    // 9. NEW: ALGORITHM EXPERIMENT
-    // ==========================================
+// ==========================================
+// 10. ALGORITHM EXPERIMENT
+// ==========================================
 
     const experiment = make(
         "section",
@@ -1059,13 +1415,33 @@ function showResults() {
 
     experiment.append(
 
-        make("p", "Algorithm Experiment", "eyebrow"),
+        make(
+            "p",
+            "Algorithm Experiment",
+            "eyebrow"
+        ),
 
-        make("h2", "Same Person, Different Algorithms"),
+        make(
+            "h2",
+            "Same Person, Different Algorithms"
+        ),
 
         make(
             "p",
             "Your five answers will remain unchanged. Switch between three hypothetical algorithms to explore how different design priorities can produce different digital identities."
+        ),
+
+        citedParagraph(
+
+            "Social media connectivity is shaped by the technological, cultural and economic structures of platforms",
+
+            ["vandijck2013"]
+
+        ),
+
+        make(
+            "p",
+            "The three modes below are simplified artistic models inspired by this critical question. They do not reproduce the algorithms of actual commercial platforms."
         )
 
     );
@@ -1079,32 +1455,33 @@ function showResults() {
     const modeButtons = {};
 
     Object.entries(algorithmModes).forEach(
+
         ([key, mode]) => {
 
-            const button = make(
-                "button",
-                mode.name,
-                "mode-button"
-            );
+            const button = makeButton(
 
-            button.type = "button";
+                mode.name,
+
+                () => applyMode(key),
+
+                "mode-button"
+
+            );
 
             button.setAttribute(
+
                 "aria-pressed",
+
                 String(key === currentMode)
+
             );
-
-            button.addEventListener("click", () => {
-
-                applyMode(key);
-
-            });
 
             modeButtons[key] = button;
 
             modeGrid.append(button);
 
         }
+
     );
 
     experiment.append(modeGrid);
@@ -1125,18 +1502,30 @@ function showResults() {
         "status"
     );
 
-    modeStatus.setAttribute("role", "status");
+    modeStatus.setAttribute(
+        "role",
+        "status"
+    );
 
     modeNotice.append(
+
         modeTitle,
+
         modeDescription,
+
         modeStatus
+
     );
 
     experiment.append(modeNotice);
 
     experiment.append(
-        make("h3", "Current Algorithm Weights")
+
+        make(
+            "h3",
+            "Current Algorithm Weights"
+        )
+
     );
 
     const weightTable = make(
@@ -1149,16 +1538,23 @@ function showResults() {
 
     const header = make("tr");
 
-    ["Identity dimension", "Baseline", "Selected mode"]
-        .forEach(text => {
+    [
 
-            const th = make("th", text);
+        "Identity dimension",
 
-            th.scope = "col";
+        "Baseline",
 
-            header.append(th);
+        "Selected mode"
 
-        });
+    ].forEach(text => {
+
+        const th = make("th", text);
+
+        th.scope = "col";
+
+        header.append(th);
+
+    });
 
     tableHead.append(header);
 
@@ -1170,16 +1566,26 @@ function showResults() {
 
         const row = make("tr");
 
-        const label = make("th", labels[key]);
+        const label = make(
+            "th",
+            labels[key]
+        );
 
         label.scope = "row";
 
-        const currentWeight = make("td", "1.0×");
+        const currentWeight = make(
+            "td",
+            "1.0×"
+        );
 
         row.append(
+
             label,
+
             make("td", "1.0×"),
+
             currentWeight
+
         );
 
         weightCells[key] = currentWeight;
@@ -1188,23 +1594,29 @@ function showResults() {
 
     });
 
-    weightTable.append(tableHead, tableBody);
+    weightTable.append(
+        tableHead,
+        tableBody
+    );
 
     experiment.append(
+
         weightTable,
+
         make(
             "p",
-            "A larger weight amplifies both positive and negative answer effects. Higher weighting does not guarantee a higher score. All weights are illustrative design choices rather than measurements of real platforms.",
+            "A larger weight amplifies both positive and negative answer effects. Higher weighting does not guarantee a higher score. All weights are illustrative design choices, not measurements of real platform algorithms.",
             "small"
         )
+
     );
 
     app.append(experiment);
 
 
-    // ==========================================
-    // 10. NEW: LIVE SCORE COMPARISON
-    // ==========================================
+// ==========================================
+// 11. LIVE SCORE COMPARISON
+// ==========================================
 
     const comparison = make(
         "section",
@@ -1213,11 +1625,17 @@ function showResults() {
     );
 
     comparison.append(
-        make("h2", "Compare Your Identity Scores"),
+
+        make(
+            "h2",
+            "Compare Your Identity Scores"
+        ),
+
         make(
             "p",
             "Compare the original scores with the current experimental portrait."
         )
+
     );
 
     const legend = make(
@@ -1242,14 +1660,30 @@ function showResults() {
 
         dot.style.background = colour;
 
-        item.append(dot, make("span", text));
+        item.append(
+
+            dot,
+
+            make("span", text)
+
+        );
 
         return item;
+
     }
 
     legend.append(
-        legendItem("Original", "#77819d"),
-        legendItem("Experimental", "#a493ff")
+
+        legendItem(
+            "Original",
+            "#77819d"
+        ),
+
+        legendItem(
+            "Experimental",
+            "#a493ff"
+        )
+
     );
 
     comparison.append(legend);
@@ -1277,14 +1711,21 @@ function showResults() {
         );
 
         title.append(
+
             make("strong", labels[key]),
+
             delta
+
         );
 
         const originalLabel = make(
+
             "p",
+
             "Original: " + original[key] + "/100",
+
             "small"
+
         );
 
         const originalBar = make(
@@ -1305,9 +1746,13 @@ function showResults() {
         originalBar.append(originalFill);
 
         const modifiedLabel = make(
+
             "p",
+
             "Experimental: " + modified[key] + "/100",
+
             "small"
+
         );
 
         const modifiedBar = make(
@@ -1328,17 +1773,27 @@ function showResults() {
         modifiedBar.append(modifiedFill);
 
         row.append(
+
             title,
+
             originalLabel,
+
             originalBar,
+
             modifiedLabel,
+
             modifiedBar
+
         );
 
         comparisonCells[key] = {
+
             delta,
+
             modifiedLabel,
+
             modifiedFill
+
         };
 
         comparison.append(row);
@@ -1361,9 +1816,9 @@ function showResults() {
     app.append(comparison);
 
 
-    // ==========================================
-    // 11. MANUAL OUTPUT ADJUSTMENTS
-    // ==========================================
+// ==========================================
+// 12. USER AGENCY AND MANUAL ADJUSTMENTS
+// ==========================================
 
     const controls = make(
         "section",
@@ -1373,13 +1828,33 @@ function showResults() {
 
     controls.append(
 
-        make("p", "Counter-Profiling Experiment", "eyebrow"),
+        make(
+            "p",
+            "Counter-Profiling Experiment",
+            "eyebrow"
+        ),
 
-        make("h2", "Reclaim Your Representation"),
+        make(
+            "h2",
+            "Reclaim Your Representation"
+        ),
 
         make(
             "p",
             "The algorithm assigned these scores to you. Now adjust them directly and explore an alternative representation of yourself."
+        ),
+
+        citedParagraph(
+
+            "Self-presentation involves managing impressions in different social contexts",
+
+            ["goffman1959"]
+
+        ),
+
+        make(
+            "p",
+            "The manual controls extend this question into a digital context by allowing users to challenge an assigned representation."
         ),
 
         make(
@@ -1403,99 +1878,136 @@ function showResults() {
         const label = make("label");
 
         const value = make(
+
             "output",
+
             modified[key] + "/100"
+
         );
 
-        const slider = document.createElement("input");
+        const slider =
+            document.createElement("input");
 
         slider.type = "range";
+
         slider.min = "0";
+
         slider.max = "100";
+
         slider.step = "1";
+
         slider.value = String(modified[key]);
+
         slider.id = "control-" + key;
 
         label.htmlFor = slider.id;
 
-        value.setAttribute("for", slider.id);
-
-        label.append(
-            make("span", labels[key]),
-            value
+        value.setAttribute(
+            "for",
+            slider.id
         );
 
-        slider.addEventListener("input", () => {
+        label.append(
 
-            modified[key] = Number(slider.value);
+            make("span", labels[key]),
 
-            manualOverride = dimensions.some(
-                dimension =>
-                    modified[dimension] !==
-                    calculateIdentity(
-                        answers,
-                        currentMode
-                    )[dimension]
-            );
+            value
 
-            refreshExperiment();
+        );
 
-        });
+        slider.addEventListener(
+
+            "input",
+
+            () => {
+
+                modified[key] =
+                    Number(slider.value);
+
+                const calculated = calculateIdentity(
+
+                    answers,
+
+                    currentMode
+
+                );
+
+                manualOverride = dimensions.some(
+
+                    dimension =>
+
+                        modified[dimension] !==
+
+                        calculated[dimension]
+
+                );
+
+                refreshExperiment();
+
+            }
+
+        );
 
         row.append(
+
             label,
+
             slider,
-            make("p", hints[key], "small")
+
+            make(
+                "p",
+                hints[key],
+                "small"
+            )
+
         );
 
         controls.append(row);
 
         sliders[key] = {
+
             slider,
+
             value
+
         };
 
     });
 
-    const resetManual = make(
-        "button",
+    const resetManual = makeButton(
+
         "Reset Manual Adjustments",
+
+        () => applyMode(currentMode),
+
         "secondary"
+
     );
 
-    resetManual.type = "button";
+    const resetAll = makeButton(
 
-    resetManual.addEventListener("click", () => {
-
-        applyMode(currentMode);
-
-    });
-
-    const resetAll = make(
-        "button",
         "Reset Algorithm",
+
+        () => applyMode("balanced"),
+
         "secondary"
+
     );
-
-    resetAll.type = "button";
-
-    resetAll.addEventListener("click", () => {
-
-        applyMode("balanced");
-
-    });
 
     controls.append(
+
         resetManual,
+
         resetAll
+
     );
 
     app.append(controls);
 
 
-    // ==========================================
-    // 12. ALGORITHM TRANSPARENCY
-    // ==========================================
+// ==========================================
+// 13. ALGORITHM TRANSPARENCY
+// ==========================================
 
     const transparency = make(
         "section",
@@ -1505,7 +2017,10 @@ function showResults() {
 
     transparency.append(
 
-        make("h2", "How Does the Algorithm Work?"),
+        make(
+            "h2",
+            "How Does the Algorithm Work?"
+        ),
 
         make(
             "p",
@@ -1514,13 +2029,34 @@ function showResults() {
 
         make(
             "p",
-            "Final score = 50 + sum of weighted answer effects. The result is rounded and limited to the range 0–100.",
+            "Raw score = 50 + sum of weighted answer effects. The result is rounded and limited to the range 0–100.",
             "notice"
+        ),
+
+        citedParagraph(
+
+            "Datafication transforms aspects of social life into measurable and processable information",
+
+            ["kitchin2014", "vandijck2014"]
+
+        ),
+
+        citedParagraph(
+
+            "People also develop understandings and expectations of algorithms through their everyday experiences of computational systems",
+
+            ["bucher2017"]
+
         ),
 
         make(
             "p",
-            "The categories, scoring rules and weights are designed for artistic experimentation. They have not been scientifically validated."
+            "By exposing the scoring rules, this project aims to make an otherwise invisible computational process available for direct examination."
+        ),
+
+        make(
+            "p",
+            "The categories, scoring rules and weights are artistic choices. They have not been scientifically validated."
         )
 
     );
@@ -1530,10 +2066,12 @@ function showResults() {
     details.open = true;
 
     details.append(
+
         make(
             "summary",
             "Your Data, Our Assumptions — View Your Five Answers"
         )
+
     );
 
     const answerRuleRows = [];
@@ -1546,34 +2084,57 @@ function showResults() {
             "rule"
         );
 
-        const baseChanges = Object.entries(answer.effect)
-            .map(
-                ([key, amount]) =>
-                    labels[key] + " " + signed(amount)
-            )
-            .join(" · ");
+        const baseChanges =
+            Object.entries(answer.effect)
+
+                .map(
+
+                    ([key, amount]) =>
+
+                        labels[key] + " " + signed(amount)
+
+                )
+
+                .join(" · ");
 
         const weightedRule = make("p");
 
         item.append(
+
             make(
+
                 "strong",
+
                 `Question ${index + 1}: ${answer.question}`
+
             ),
+
             make(
+
                 "p",
+
                 "Your answer: " + answer.selectedOption
+
             ),
+
             make(
+
                 "p",
+
                 "Base rule: " + baseChanges
+
             ),
+
             weightedRule
+
         );
 
         answerRuleRows.push({
+
             answer,
+
             weightedRule
+
         });
 
         details.append(item);
@@ -1585,10 +2146,12 @@ function showResults() {
     const calculationDetails = make("details");
 
     calculationDetails.append(
+
         make(
             "summary",
             "View Full Score Calculations"
         )
+
     );
 
     const calculationRows = {};
@@ -1604,8 +2167,11 @@ function showResults() {
         const calculation = make("p");
 
         row.append(
+
             make("strong", labels[key]),
+
             calculation
+
         );
 
         calculationRows[key] = calculation;
@@ -1619,10 +2185,12 @@ function showResults() {
     const allRules = make("details");
 
     allRules.append(
+
         make(
             "summary",
             "Explore All Answer-to-Score Rules"
         )
+
     );
 
     questions.forEach((q, index) => {
@@ -1634,26 +2202,42 @@ function showResults() {
         );
 
         group.append(
+
             make(
+
                 "strong",
+
                 `Question ${index + 1}: ${q.question}`
+
             )
+
         );
 
         q.options.forEach(option => {
 
-            const changes = Object.entries(option.effect)
-                .map(
-                    ([key, amount]) =>
-                        labels[key] + " " + signed(amount)
-                )
-                .join(", ");
+            const changes =
+                Object.entries(option.effect)
+
+                    .map(
+
+                        ([key, amount]) =>
+
+                            labels[key] + " " + signed(amount)
+
+                    )
+
+                    .join(", ");
 
             group.append(
+
                 make(
+
                     "p",
+
                     option.text + " → " + changes
+
                 )
+
             );
 
         });
@@ -1677,9 +2261,9 @@ function showResults() {
     app.append(transparency);
 
 
-    // ==========================================
-    // 13. CRITICAL REFLECTION
-    // ==========================================
+// ==========================================
+// 14. CRITICAL REFLECTION
+// ==========================================
 
     const reflection = make(
         "section",
@@ -1689,9 +2273,16 @@ function showResults() {
 
     reflection.append(
 
-        make("p", "Critical Reflection", "eyebrow"),
+        make(
+            "p",
+            "Critical Reflection",
+            "eyebrow"
+        ),
 
-        make("h2", "Who Controls Your Digital Identity?"),
+        make(
+            "h2",
+            "Who Controls Your Digital Identity?"
+        ),
 
         make(
             "p",
@@ -1703,6 +2294,14 @@ function showResults() {
             "Datafication and Reduction"
         ),
 
+        citedParagraph(
+
+            "Data-driven systems depend on processes of abstraction, measurement and classification",
+
+            ["kitchin2014", "vandijck2014"]
+
+        ),
+
         make(
             "p",
             "Translating complex online practices into four numerical dimensions makes identity easier to process and visualise. However, this process removes context, ambiguity and personal experience."
@@ -1710,22 +2309,79 @@ function showResults() {
 
         make(
             "h3",
-            "Algorithmic Priorities"
+            "Algorithmic Identity"
+        ),
+
+        citedParagraph(
+
+            "Algorithmic classifications can construct inferred identities from patterns of online behaviour",
+
+            ["cheney2011"]
+
         ),
 
         make(
             "p",
-            "The engagement-focused and privacy-focused modes illustrate competing design priorities. Neither represents an objectively correct interpretation of identity. Their weights are hypothetical and do not reproduce the algorithms of actual social media companies."
+            "The alternative scoring modes demonstrate how different computational interpretations can produce different representations without changing the person or their original answers."
         ),
 
         make(
             "h3",
-            "User Agency"
+            "Platform Logic and Algorithmic Power"
+        ),
+
+        citedParagraph(
+
+            "Digital platforms organise social connectivity through technical and economic structures, while computational systems can reproduce existing social inequalities",
+
+            ["vandijck2013", "noble2018"]
+
         ),
 
         make(
             "p",
-            "The manual controls invite users to challenge their assigned representation. This creates a contrast between classification by a system and self-representation by an individual. Real platforms may offer considerably less control over inferred profiles."
+            "The engagement-focused and privacy-focused modes illustrate competing design priorities. Neither represents an objectively correct interpretation of identity."
+        ),
+
+        make(
+            "p",
+            "The project demonstrates the influence of design choices, but does not simulate the specific racial or gendered inequalities examined by Noble."
+        ),
+
+        make(
+            "h3",
+            "Self-Presentation and User Agency"
+        ),
+
+        citedParagraph(
+
+            "Individuals manage impressions and present themselves differently across social contexts",
+
+            ["goffman1959"]
+
+        ),
+
+        make(
+            "p",
+            "The manual controls invite users to challenge their assigned representation. This creates a contrast between classification by a system and self-representation by an individual."
+        ),
+
+        make(
+            "h3",
+            "Algorithmic Awareness and Transparency"
+        ),
+
+        citedParagraph(
+
+            "The algorithmic imaginary concerns how people understand, experience and imagine algorithms",
+
+            ["bucher2017"]
+
+        ),
+
+        make(
+            "p",
+            "The visible calculations and interactive controls aim to encourage algorithmic awareness. However, transparency does not automatically guarantee fairness, accuracy or accountability."
         ),
 
         make(
@@ -1735,7 +2391,7 @@ function showResults() {
 
         make(
             "p",
-            "Brightness, particle density, masking and movement translate numerical information into a visual experience. These mappings are also subjective artistic choices. A brighter or denser portrait does not represent a better or more valuable person."
+            "Brightness, particle density, masking and movement translate numerical information into a visual experience. These mappings are subjective artistic choices. A brighter or denser portrait does not represent a better or more valuable person."
         )
 
     );
@@ -1747,36 +2403,52 @@ function showResults() {
     );
 
     [
+
         "Who decides which online behaviours are worth measuring?",
+
         "What aspects of identity are excluded by this questionnaire?",
+
         "Can a platform accurately understand a person through limited behavioural data?",
+
         "How might different commercial or social priorities influence classification?",
+
         "Should users be able to inspect and challenge their algorithmic profiles?"
+
     ].forEach(question => {
 
         prompts.append(
+
             make("li", question)
+
         );
 
     });
 
     reflection.append(
-        make("h3", "Questions to Consider"),
+
+        make(
+            "h3",
+            "Questions to Consider"
+        ),
+
         prompts
+
     );
 
     app.append(reflection);
 
 
-    // ==========================================
-    // 14. ACADEMIC CONTEXT
-    // ==========================================
+// ==========================================
+// 15. ACADEMIC CONTEXT
+// ==========================================
 
     const academic = make(
         "section",
         undefined,
         "panel"
     );
+
+    academic.id = "academic-context";
 
     academic.append(
 
@@ -1786,11 +2458,14 @@ function showResults() {
             "eyebrow"
         ),
 
-        make("h2", "Academic Context"),
+        make(
+            "h2",
+            "Academic Context"
+        ),
 
         make(
             "p",
-            "The following research provides critical perspectives on self-presentation, platform culture, datafication and algorithmic power. These sources inform the project's conceptual framework rather than validate its scoring system."
+            "The following seven academic sources provide critical perspectives on self-presentation, platform culture, datafication, algorithmic identity and computational power. These perspectives inform the project's conceptual framework rather than validate its artistic scoring system."
         )
 
     );
@@ -1798,7 +2473,8 @@ function showResults() {
     function theory(
         title,
         explanation,
-        connection
+        connection,
+        referenceIds
     ) {
 
         const card = make(
@@ -1808,24 +2484,46 @@ function showResults() {
         );
 
         card.append(
+
             make("h3", title),
-            make("p", explanation),
+
+            citedParagraph(
+                explanation,
+                referenceIds
+            ),
+
             make(
                 "p",
                 "Connection to this project: " + connection
             )
+
         );
 
         academic.append(card);
+
     }
 
     theory(
 
         "Erving Goffman (1959) — Self-Presentation",
 
-        "Goffman's account of impression management considers how people present themselves differently across social contexts. Applying this framework to online participation extends a theory developed before social media.",
+        "Goffman's account of impression management examines how people present themselves differently across social contexts. Applying this framework to digital participation extends a theory developed before social media",
 
-        "The questionnaire captures a limited selection of online practices. The manual adjustment experiment highlights the difference between an assigned profile and a person's chosen self-representation."
+        "The questionnaire captures a limited selection of online practices. The manual adjustment experiment highlights the distinction between an assigned identity profile and a person's chosen self-representation.",
+
+        ["goffman1959"]
+
+    );
+
+    theory(
+
+        "John Cheney-Lippold (2011) — Algorithmic Identity",
+
+        "Cheney-Lippold examines how computational systems infer identity categories through the analysis of online behaviour",
+
+        "The transformation of questionnaire responses into numerical identity profiles provides a simplified illustration of algorithmic classification. Comparing different scoring modes demonstrates how the rules of interpretation influence the resulting identity.",
+
+        ["cheney2011"]
 
     );
 
@@ -1833,9 +2531,11 @@ function showResults() {
 
         "José van Dijck (2013) — Platform Culture",
 
-        "Van Dijck examines the technological, cultural and economic processes through which social media platforms organise connectivity.",
+        "Van Dijck examines the technological, cultural and economic processes through which social media platforms organise connectivity",
 
-        "The different algorithm modes demonstrate how system priorities influence the interpretation of the same behavioural information. They are hypothetical models, not empirical reconstructions of commercial platforms."
+        "The three algorithm modes demonstrate how different system priorities can influence the interpretation of identical behavioural information. These modes are hypothetical models rather than empirical reconstructions of commercial platforms.",
+
+        ["vandijck2013"]
 
     );
 
@@ -1843,9 +2543,35 @@ function showResults() {
 
         "Rob Kitchin (2014) — Datafication",
 
-        "Kitchin examines the wider social and political implications of data infrastructures and data-driven practices.",
+        "Kitchin examines data infrastructures and the wider social and political implications of data-driven practices",
 
-        "The project transforms behavioural answers into numerical scores and then into visual particles. Showing the intermediate calculations makes this process of abstraction and reduction visible."
+        "The project transforms five behavioural responses into four numerical scores and then into visual particles. Showing the intermediate calculations makes the process of abstraction and reduction visible.",
+
+        ["kitchin2014"]
+
+    );
+
+    theory(
+
+        "José van Dijck (2014) — Datafication and Dataveillance",
+
+        "Van Dijck critically examines the assumptions and ideologies associated with transforming social practices into data, including the institutional trust involved in data processing",
+
+        "The project's four identity dimensions illustrate how complex personal experiences can be reduced to measurable categories. Local browser processing provides an opportunity to reflect on privacy and institutional control over personal information.",
+
+        ["vandijck2014"]
+
+    );
+
+    theory(
+
+        "Taina Bucher (2017) — Algorithmic Imaginary",
+
+        "Bucher explores how people experience, imagine and develop understandings of algorithmic systems in everyday life",
+
+        "The interactive algorithm controls and visible calculations make a simplified computational process available for direct experimentation. This design aims to encourage algorithmic awareness, although its effectiveness would require further user evaluation.",
+
+        ["bucher2017"]
 
     );
 
@@ -1853,62 +2579,76 @@ function showResults() {
 
         "Safiya Umoja Noble (2018) — Algorithmic Power",
 
-        "Noble's research on search engines challenges the assumption that algorithmic systems are neutral, demonstrating how they can reproduce racialised and gendered inequalities.",
+        "Noble challenges the assumption that computational systems are neutral by examining how search engines can reproduce racialised and gendered inequalities",
 
-        "The adjustable weights expose how classification depends on design decisions. This artwork does not simulate racial or gender discrimination, but uses a simplified experiment to encourage questions about algorithmic neutrality and power."
+        "The adjustable scoring weights expose how classification depends on design decisions. This artwork does not simulate racial or gender discrimination, but uses a simplified experiment to encourage questions about algorithmic neutrality and power.",
+
+        ["noble2018"]
 
     );
 
+
+// ==========================================
+// 16. COMPLETE HARVARD REFERENCE LIST
+// ==========================================
+
     academic.append(
-        make("h3", "References")
+
+        make(
+            "h2",
+            "References"
+        ),
+
+        make(
+            "p",
+            "Academic references are presented in an author–date format. Links provide access to publication information, journal articles or publisher websites.",
+            "small"
+        )
+
     );
 
     const references = make(
-        "ol",
+        "ul",
         undefined,
         "references"
     );
 
-    function reference(text, url) {
+    references.id = "academic-references";
 
-        const item = make("li");
+    Object.entries(academicReferences).forEach(
 
-        item.append(
-            document.createTextNode(text + " ")
-        );
+        ([id, reference]) => {
 
-        const link = make(
-            "a",
-            "Book information"
-        );
+            const item = make("li");
 
-        link.href = url;
-        link.target = "_blank";
-        link.rel = "noopener noreferrer";
+            item.id = "ref-" + id;
 
-        item.append(link);
+            item.tabIndex = -1;
 
-        references.append(item);
-    }
+            item.append(
 
-    reference(
-        "Goffman, E. (1959). The Presentation of Self in Everyday Life. Doubleday.",
-        "https://books.google.com/books?q=Erving+Goffman+The+Presentation+of+Self+in+Everyday+Life"
-    );
+                document.createTextNode(
+                    reference.text + " "
+                )
 
-    reference(
-        "van Dijck, J. (2013). The Culture of Connectivity: A Critical History of Social Media. Oxford University Press.",
-        "https://global.oup.com/academic/product/the-culture-of-connectivity-9780199970780"
-    );
+            );
 
-    reference(
-        "Kitchin, R. (2014). The Data Revolution: Big Data, Open Data, Data Infrastructures and Their Consequences. SAGE.",
-        "https://books.google.com/books?q=Rob+Kitchin+The+Data+Revolution+2014"
-    );
+            const link = externalLink(
 
-    reference(
-        "Noble, S. U. (2018). Algorithms of Oppression: How Search Engines Reinforce Racism. NYU Press.",
-        "https://nyupress.org/9781479837243/algorithms-of-oppression/"
+                reference.linkLabel,
+
+                reference.url
+
+            );
+
+            link.className = "reference-link";
+
+            item.append(link);
+
+            references.append(item);
+
+        }
+
     );
 
     academic.append(references);
@@ -1916,9 +2656,113 @@ function showResults() {
     app.append(academic);
 
 
-    // ==========================================
-    // 15. ETHICS AND LIMITATIONS
-    // ==========================================
+// ==========================================
+// 17. TECHNICAL RESOURCES
+// ==========================================
+
+    const technical = make(
+        "section",
+        undefined,
+        "panel"
+    );
+
+    technical.append(
+
+        make(
+            "h2",
+            "Technical Resources"
+        ),
+
+        make(
+            "p",
+            "The following programming documentation provides relevant technical context for the browser-based implementation. These resources are separate from the academic literature."
+        )
+
+    );
+
+    const resources = [
+
+        {
+
+            title: "MDN Web Docs — Canvas API",
+
+            url:
+                "https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API"
+
+        },
+
+        {
+
+            title: "MDN Web Docs — requestAnimationFrame()",
+
+            url:
+                "https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame"
+
+        },
+
+        {
+
+            title: "MDN Web Docs — HTMLCanvasElement.toDataURL()",
+
+            url:
+                "https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/toDataURL"
+
+        },
+
+        {
+
+            title: "MDN Web Docs — Document Object Model",
+
+            url:
+                "https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model"
+
+        },
+
+        {
+
+            title: "GitHub Docs — GitHub Pages",
+
+            url:
+                "https://docs.github.com/en/pages"
+
+        }
+
+    ];
+
+    const resourceList = make(
+        "ul",
+        undefined,
+        "references"
+    );
+
+    resources.forEach(resource => {
+
+        const item = make("li");
+
+        item.append(
+
+            externalLink(
+
+                resource.title,
+
+                resource.url
+
+            )
+
+        );
+
+        resourceList.append(item);
+
+    });
+
+    technical.append(resourceList);
+
+    app.append(technical);
+
+
+// ==========================================
+// 18. ETHICS, PRIVACY AND LIMITATIONS
+// ==========================================
 
     const limitations = make(
         "section",
@@ -1928,21 +2772,43 @@ function showResults() {
 
     limitations.append(
 
-        make("h2", "Ethics, Privacy and Limitations"),
+        make(
+            "h2",
+            "Ethics, Privacy and Limitations"
+        ),
 
         make(
             "p",
             "This project is a proof-of-concept artwork and educational experiment. It should not be used to diagnose personality, predict behaviour or make decisions about individuals."
         ),
 
-        make("h3", "Data Privacy"),
+        make(
+            "h3",
+            "Data Privacy"
+        ),
+
+        citedParagraph(
+
+            "Datafication raises critical questions about the treatment of personal information and the institutions responsible for processing it",
+
+            ["vandijck2014"]
+
+        ),
 
         make(
             "p",
-            "Questionnaire answers, scores and portraits are processed in temporary browser memory. This application does not transmit questionnaire responses to a server, maintain a user database or require an account. Ordinary website hosting and external reference links may still involve standard network requests."
+            "Questionnaire answers, scores and portraits are processed in temporary browser memory. The application does not implement a user database, account system or server-side collection of questionnaire responses."
         ),
 
-        make("h3", "Methodological Limitations")
+        make(
+            "p",
+            "Ordinary website hosting and external reference links may still involve standard network requests."
+        ),
+
+        make(
+            "h3",
+            "Methodological Limitations"
+        )
 
     );
 
@@ -1960,16 +2826,24 @@ function showResults() {
 
         "Scoring values and algorithm weights are subjective artistic parameters rather than validated empirical measurements.",
 
-        "The three modes are simplified hypothetical systems and do not model the full complexity of commercial recommendation or profiling algorithms.",
+        "The three modes are simplified hypothetical systems and do not model the full complexity of commercial profiling or recommendation algorithms.",
 
         "Limiting scores to 0–100 can conceal differences when calculated values exceed those boundaries.",
 
-        "Canvas-based portraits communicate visually, which may limit accessibility for some users. Numerical scores and descriptions provide an alternative representation."
+        "Canvas-based portraits communicate visually, which may limit accessibility for some users. Numerical scores and descriptions provide alternative representations.",
+
+        "Making scoring rules visible does not establish that those rules are fair or accurate.",
+
+        "The project does not model specific forms of racial, gendered or institutional discrimination.",
+
+        "Further user evaluation is required to establish how audiences understand the experiment and its intended critical message."
 
     ].forEach(text => {
 
         limitationList.append(
+
             make("li", text)
+
         );
 
     });
@@ -1978,11 +2852,14 @@ function showResults() {
 
         limitationList,
 
-        make("h3", "Future Development"),
+        make(
+            "h3",
+            "Future Development"
+        ),
 
         make(
             "p",
-            "Potential improvements include user evaluation, additional accessibility testing, more flexible identity categories and research-informed scoring methods. These improvements would help examine how different audiences interpret and challenge algorithmic representations."
+            "Potential improvements include structured user evaluation, additional accessibility testing, more flexible identity categories, custom algorithm weights and research-informed scoring methods."
         )
 
     );
@@ -1990,40 +2867,109 @@ function showResults() {
     app.append(limitations);
 
 
-    // ==========================================
-    // 16. NEW: LIVE EXPERIMENT UPDATES
-    // ==========================================
+// ==========================================
+// 19. FINAL REFLECTION
+// ==========================================
+
+    const conclusion = make(
+        "section",
+        undefined,
+        "panel"
+    );
+
+    conclusion.append(
+
+        make(
+            "p",
+            "Final Reflection",
+            "eyebrow"
+        ),
+
+        make(
+            "h2",
+            "You Are More Than Your Data"
+        ),
+
+        make(
+            "p",
+            "This project combines programming, generative visualisation and critical digital media theory to investigate how identities are constructed through computational systems."
+        ),
+
+        make(
+            "p",
+            "The alternative algorithm modes demonstrate that identical information can produce different interpretations when scoring priorities change."
+        ),
+
+        make(
+            "p",
+            "By making these computational rules visible and adjustable, the project invites users to question the assumptions behind algorithmic representation."
+        ),
+
+        make(
+            "p",
+            "The project does not attempt to discover a person's true digital identity. Instead, it highlights the limitations of classification and the importance of user agency."
+        ),
+
+        make(
+            "p",
+            "Human identity cannot be fully reduced to numerical data."
+        )
+
+    );
+
+    app.append(conclusion);
+
+
+// ==========================================
+// 20. LIVE EXPERIMENT UPDATES
+// ==========================================
 
     function refreshExperiment() {
 
-        const mode = algorithmModes[currentMode];
+        const mode =
+            algorithmModes[currentMode];
 
         const modeScores = calculateIdentity(
+
             answers,
+
             currentMode
+
         );
 
         const rawScores = calculateRawIdentity(
+
             answers,
+
             currentMode
+
         );
 
         Object.entries(modeButtons).forEach(
+
             ([key, button]) => {
 
-                const selected = key === currentMode;
+                const selected =
+                    key === currentMode;
 
                 button.classList.toggle(
+
                     "active",
+
                     selected
+
                 );
 
                 button.setAttribute(
+
                     "aria-pressed",
+
                     String(selected)
+
                 );
 
             }
+
         );
 
         modeTitle.textContent = mode.name;
@@ -2038,107 +2984,177 @@ function showResults() {
             : "Algorithmic scores are calculated from your unchanged answers.";
 
         right.descriptionElement.textContent =
+
             mode.name +
-            (manualOverride
-                ? " — manually adjusted."
-                : " — calculated scores.");
+
+            (
+
+                manualOverride
+
+                    ? " — manually adjusted."
+
+                    : " — calculated scores."
+
+            );
 
         dimensions.forEach(key => {
 
             weightCells[key].textContent =
+
                 mode.weights[key].toFixed(1) + "×";
 
             sliders[key].slider.value =
+
                 String(modified[key]);
 
             sliders[key].value.textContent =
+
                 modified[key] + "/100";
 
             const cell = comparisonCells[key];
 
             const difference =
+
                 modified[key] - original[key];
 
             cell.delta.textContent =
+
                 signed(difference);
 
             cell.modifiedLabel.textContent =
-                "Experimental: " + modified[key] + "/100";
+
+                "Experimental: " +
+
+                modified[key] +
+
+                "/100";
 
             cell.modifiedFill.style.width =
+
                 modified[key] + "%";
 
             const weightedEffects = answers
+
                 .filter(answer =>
+
                     Object.prototype.hasOwnProperty.call(
+
                         answer.effect,
+
                         key
+
                     )
+
                 )
+
                 .map(answer =>
+
                     `${signed(answer.effect[key])} × ${mode.weights[key].toFixed(1)}`
+
                 );
 
             const formula =
+
                 "50" +
+
                 weightedEffects.map(
+
                     effect => " + (" + effect + ")"
+
                 ).join("");
 
             calculationRows[key].textContent =
+
                 formula +
+
                 " = " +
+
                 (Math.round(rawScores[key] * 100) / 100) +
+
                 " → Final algorithm score: " +
+
                 modeScores[key] +
+
                 "/100" +
+
                 (
+
                     modified[key] !== modeScores[key]
-                    ? " → Manual output: " + modified[key] + "/100"
-                    : ""
+
+                        ? " → Manual output: " +
+
+                          modified[key] +
+
+                          "/100"
+
+                        : ""
+
                 );
 
         });
 
         answerRuleRows.forEach(
+
             ({answer, weightedRule}) => {
 
-                const changes = Object.entries(answer.effect)
-                    .map(([key, amount]) => {
+                const changes =
+                    Object.entries(answer.effect)
 
-                        const weight = mode.weights[key];
+                        .map(([key, amount]) => {
 
-                        return labels[key] + ": " +
-                            signed(amount) + " × " +
-                            weight.toFixed(1) + " = " +
-                            signed(amount * weight);
+                            const weight =
+                                mode.weights[key];
 
-                    })
-                    .join(" · ");
+                            return labels[key] + ": " +
+
+                                signed(amount) + " × " +
+
+                                weight.toFixed(1) + " = " +
+
+                                signed(amount * weight);
+
+                        })
+
+                        .join(" · ");
 
                 weightedRule.textContent =
+
                     "Weighted rule: " + changes;
 
                 weightedRule.className = "delta";
 
             }
+
         );
 
         const changed = dimensions.filter(
+
             key => modified[key] !== original[key]
+
         );
 
         const totalDifference = dimensions.reduce(
+
             (sum, key) =>
+
                 sum + Math.abs(
+
                     modified[key] - original[key]
+
                 ),
+
             0
+
         );
 
         const clipped = dimensions.filter(
-            key => rawScores[key] < 0 ||
-                   rawScores[key] > 100
+
+            key =>
+
+                rawScores[key] < 0 ||
+
+                rawScores[key] > 100
+
         );
 
         let summaryText = "";
@@ -2146,14 +3162,19 @@ function showResults() {
         if (changed.length === 0) {
 
             summaryText =
+
                 "The current displayed scores match the original profile. Try another algorithm or adjust the sliders. Some weighting changes may produce the same output because of rounding or score limits.";
 
         } else {
 
             summaryText =
+
                 changed.length +
+
                 " of 4 identity dimensions differ from the original profile, with a total absolute difference of " +
+
                 totalDifference +
+
                 " score points. Your questionnaire answers have not changed.";
 
         }
@@ -2161,6 +3182,7 @@ function showResults() {
         if (manualOverride) {
 
             summaryText +=
+
                 " This comparison includes user-selected output adjustments.";
 
         }
@@ -2168,13 +3190,17 @@ function showResults() {
         if (clipped.length > 0) {
 
             summaryText +=
+
                 " Score limits affect " +
+
                 clipped.map(key => labels[key]).join(", ") +
+
                 ", potentially hiding differences in the underlying calculations.";
 
         }
 
-        comparisonSummary.textContent = summaryText;
+        comparisonSummary.textContent =
+            summaryText;
 
         if (right.portrait) {
 
@@ -2187,10 +3213,15 @@ function showResults() {
     function applyMode(mode) {
 
         if (
+
             !Object.prototype.hasOwnProperty.call(
+
                 algorithmModes,
+
                 mode
+
             )
+
         ) {
 
             return;
@@ -2202,13 +3233,19 @@ function showResults() {
         manualOverride = false;
 
         const nextScores = calculateIdentity(
+
             answers,
+
             currentMode
+
         );
 
         Object.assign(
+
             modified,
+
             nextScores
+
         );
 
         refreshExperiment();
@@ -2216,28 +3253,47 @@ function showResults() {
     }
 
 
-    // ==========================================
-    // 17. RESTART
-    // ==========================================
+// ==========================================
+// 21. RESTART AND PROJECT INFORMATION
+// ==========================================
 
-    const restart = make(
-        "button",
-        "Start Again"
+    const restart = makeButton(
+
+        "Start Again",
+
+        startQuiz
+
     );
 
-    restart.type = "button";
+    const footer = make("footer");
 
-    restart.addEventListener("click", startQuiz);
+    footer.append(
+
+        make(
+            "p",
+            "WHO AM I ONLINE? — A Critical Digital Identity Experiment"
+        ),
+
+        make(
+            "p",
+            "COMM2754 — Assessment 2: Critical Programming Project"
+        ),
+
+        externalLink(
+
+            "View Source Code and Project Documentation",
+
+            "https://github.com/yunge424/who-am-i-online"
+
+        )
+
+    );
 
     app.append(
 
         restart,
 
-        make(
-            "p",
-            "WHO AM I ONLINE? — A Critical Digital Identity Experiment",
-            "small"
-        )
+        footer
 
     );
 
@@ -2253,5 +3309,3 @@ function showResults() {
 
 </body>
 </html>
-
-
