@@ -845,36 +845,39 @@ Further keyboard, screen-reader, reduced-motion, mobile and cross-browser testin
 
 ## 15. Testing and Evaluation
 
-Testing is important for evaluating both the technical functionality and conceptual effectiveness of the project.
+Testing was conducted to evaluate the technical functionality and conceptual effectiveness of the project following its deployment on GitHub Pages.
 
-The following test plan identifies behaviours that should be verified before final submission.
+Browser-based functional testing focused on the questionnaire, generative portraits, algorithm selection, score comparison and interactive controls.
 
 | Test | Expected Result | Status |
 | --- | --- | --- |
-| Start questionnaire | First question appears | To verify |
-| Complete five questions | Results page appears | To verify |
+| Start questionnaire | First question appears | Passed |
+| Complete five questions | Results page appears | Passed |
 | Previous question | User can revise an earlier answer | To verify |
-| Original portrait | Baseline portrait displays correctly | To verify |
-| Experimental portrait | Second portrait displays correctly | To verify |
-| Balanced Algorithm | Original scoring weights are applied | To verify |
-| Engagement-focused Algorithm | Engagement-related weights are applied | To verify |
-| Privacy-focused Algorithm | Privacy-related weights are applied | To verify |
-| Score comparison | Experimental values update correctly | To verify |
-| Original profile | Original scores remain unchanged | To verify |
-| Manual sliders | Experimental portrait responds to adjustments | To verify |
-| Reset Manual Adjustments | Selected algorithm scores are restored | To verify |
-| Reset Algorithm | Balanced Algorithm is restored | To verify |
+| Original portrait | Baseline portrait displays correctly | Passed |
+| Experimental portrait | Second portrait displays correctly | Passed |
+| Balanced Algorithm | Original scoring weights are applied | Passed |
+| Engagement-focused Algorithm | Engagement-related weights are applied | Passed |
+| Privacy-focused Algorithm | Privacy-related weights are applied | Passed |
+| Score comparison | Experimental values update correctly | Passed |
+| Original profile | Original scores remain unchanged | Passed |
+| Manual sliders | Experimental portrait responds to adjustments | Passed |
+| Reset Manual Adjustments | Selected algorithm scores are restored | Passed |
+| Reset Algorithm | Balanced Algorithm is restored | Passed |
 | Calculation transparency | Displayed calculations match the scoring logic | To verify |
-| PNG download | Portrait can be saved and opened | To verify |
-| Start Again | Questionnaire restarts without previous responses | To verify |
+| PNG download | Portrait can be saved and opened | Passed |
+| Start Again | Questionnaire restarts without previous responses | Passed |
 | Mobile layout | Interface adapts to narrow screens | To verify |
 | Keyboard navigation | Main controls can be operated using a keyboard | To verify |
 | Reduced motion | Motion preferences are respected | To verify |
 
-Testing should also consider extreme answer combinations and situations in which different algorithms generate identical final scores because of score limits.
+The functional testing results indicate that the core questionnaire, algorithmic scoring, generative portraits and interactive controls operate as intended.
 
-This test table records intended checks rather than claiming that all features have already passed testing.
+Further testing is required to evaluate calculation transparency, mobile responsiveness, keyboard accessibility, reduced-motion preferences and extreme answer combinations.
 
+Although functional testing demonstrates the technical operation of the project, it does not establish whether users fully understand its critical argument concerning digital identity and algorithmic classification.
+
+Structured user evaluation remains an important opportunity for future development.
 ### 15.1 Evaluation Questions
 
 Potential user evaluation could investigate:
